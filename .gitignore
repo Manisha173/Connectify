@@ -6,21 +6,22 @@
 *.userosscache
 *.sln.docstates
 
-# Build results
+# .NET Build files
 [Bb]in/
 [Oo]bj/
-[Dd]ebug/
-[Rr]elease/
 
-# Node / Angular
+# Angular
 node_modules/
 dist/
 .angular/
-coverage/
+
+# Logs
+*.log
 
 # Environment files
 .env
 .env.*
 
-# Logs
-*.log
+# OS files
+.DS_Store
+Thumbs.db
