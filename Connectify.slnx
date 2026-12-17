@@ -1,0 +1,10 @@
+<Solution>
+  <Project Path="Connectify.Application/Connectify.Application.csproj" />
+  <Project Path="connectify.client/connectify.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Connectify.Domain/Connectify.Domain.csproj" />
+  <Project Path="Connectify.Infrastructure/Connectify.Infrastructure.csproj" />
+  <Project Path="Connectify.Server/Connectify.Api.csproj" />
+</Solution>
