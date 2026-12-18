@@ -1,27 +1,18 @@
-
 # Visual Studio
 .vs/
 *.suo
 *.user
-*.userosscache
-*.sln.docstates
 
-# .NET Build files
-[Bb]in/
-[Oo]bj/
+# .NET
+**/bin/
+**/obj/
 
 # Angular
-node_modules/
-dist/
-.angular/
-
-# Logs
-*.log
+**/node_modules/
+**/dist/
+**/.angular/
 
 # Environment files
 .env
 .env.*
-
-# OS files
-.DS_Store
-Thumbs.db
+!.env.example
