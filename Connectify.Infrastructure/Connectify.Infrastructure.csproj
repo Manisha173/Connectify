@@ -7,8 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Data\" />
     <Folder Include="Service\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Connectify.Application\Connectify.Application.csproj" />
+    <ProjectReference Include="..\Connectify.Domain\Connectify.Domain.csproj" />
   </ItemGroup>
 
 </Project>

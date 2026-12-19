@@ -17,14 +17,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\connectify.client\connectify.client.esproj">
-      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
-    </ProjectReference>
+    <Folder Include="Extensions\" />
+    <Folder Include="wwwroot\" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Middleware\" />
-    <Folder Include="wwwroot\" />
+    <ProjectReference Include="..\Connectify.Application\Connectify.Application.csproj" />
+    <ProjectReference Include="..\Connectify.Infrastructure\Connectify.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
