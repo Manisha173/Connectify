@@ -10,6 +10,14 @@
     <Folder Include="Service\" />
   </ItemGroup>
 
+ 
+<ItemGroup>
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.2" />
+</ItemGroup>
+
+
   <ItemGroup>
     <ProjectReference Include="..\Connectify.Application\Connectify.Application.csproj" />
     <ProjectReference Include="..\Connectify.Domain\Connectify.Domain.csproj" />

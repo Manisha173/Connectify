@@ -1,5 +1,9 @@
+using Connectify.Api.Middleware;
+using Connectify.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddInfrastructure(builder.Configuration);
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -9,7 +13,10 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-app.UseDefaultFiles();
+//exception handler
+app.UseMiddleware<ExceptionMiddleware>();
+
+app.UseDefaultFiles();     
 app.UseStaticFiles();
 
 // Configure the HTTP request pipeline.
