@@ -1,1 +1,399 @@
-<p>home works!</p>
+<div class="relative overflow-hidden bg-[var(--app-bg)] text-[var(--text-primary)]">
+  <!-- ========================
+       1. FULL-BLEED CINEMATIC HERO
+  ========================= -->
+  <section class="relative flex min-h-[84vh] items-center overflow-hidden border-b border-[rgba(217,201,255,0.1)]">
+    <!-- Background Artwork + Slow Ken Burns Motion -->
+    <img src="/images/hero-bg.jpg" alt="" aria-hidden="true"
+      class="hero-ken-burns pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-85" />
+
+    <!-- Dark Cinematic Readability Veils -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black via-black/75 to-black/20"
+      aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black to-transparent"
+      aria-hidden="true"></div>
+
+    <!-- Ambient Floating Glow Orbs -->
+    <div
+      class="orb-float pointer-events-none absolute left-[8%] top-[20%] h-72 w-72 rounded-full bg-[rgba(122,92,255,0.18)] blur-[110px]"
+      aria-hidden="true"></div>
+    <div
+      class="orb-float-slow pointer-events-none absolute bottom-[10%] right-[12%] h-64 w-64 rounded-full bg-[rgba(91,60,230,0.22)] blur-[100px]"
+      aria-hidden="true"></div>
+
+    <!-- Hero Content (Minimal, Bold, High-Impact) -->
+    <div class="relative z-10 mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+      <div class="max-w-2xl">
+        <div
+          class="hero-enter hero-delay-1 inline-flex items-center gap-2 rounded-full border border-[rgba(217,201,255,0.24)] bg-black/55 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] backdrop-blur-md">
+          <span class="h-2 w-2 rounded-full bg-[var(--success)] animate-pulse" aria-hidden="true"></span>
+          Interest-Based Community Platform
+        </div>
+
+        <h1
+          class="hero-enter hero-delay-2 mt-5 text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[64px]">
+          Connect. Learn.
+          <span class="block text-gradient-animated">Build Together.</span>
+        </h1>
+
+        <p
+          class="hero-enter hero-delay-3 mt-5 max-w-lg text-base leading-relaxed text-[var(--text-secondary)]/85 sm:text-lg">
+          Communities, structured Q&amp;A, live collaboration, and grounded AI —
+          unified in one focused space.
+        </p>
+
+        <div class="hero-enter hero-delay-4 mt-8 flex flex-wrap items-center gap-3.5">
+          <a routerLink="/auth/register"
+            class="cta-magnetic group inline-flex items-center gap-2.5 rounded-full bg-[var(--primary)] px-7 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(122,92,255,0.48)] transition-all duration-300 hover:bg-[var(--primary-hover)] hover:shadow-[0_0_40px_rgba(122,92,255,0.68)]">
+            Get Started Free
+            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16"
+              fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+
+          <a routerLink="/" fragment="features"
+            class="inline-flex items-center gap-2 rounded-full border border-[rgba(217,201,255,0.34)] bg-black/45 px-7 py-3 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-md transition-all duration-300 hover:border-[var(--primary)] hover:bg-[rgba(122,92,255,0.14)]">
+            Explore Platform
+          </a>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <a routerLink="/" fragment="communities"
+        class="hero-enter hero-delay-4 mt-14 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]">
+        <span class="flex h-6 w-4 items-start justify-center rounded-full border border-[rgba(217,201,255,0.35)] p-1">
+          <span class="h-1.5 w-1 rounded-full bg-[var(--primary)] animate-bounce"></span>
+        </span>
+        Scroll to explore
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================
+       2. INFINITE MARQUEE TICKER (Appinventiv-style band)
+  ========================= -->
+  <section class="marquee-wrapper border-b border-[rgba(217,201,255,0.1)] bg-[rgba(34,34,59,0.22)] py-4"
+    aria-label="Connectify core topics">
+    <div class="marquee-mask overflow-hidden">
+      <div class="marquee-track items-center gap-10 pr-10">
+        @for (topic of marqueeTopics; track $index) {
+        <span
+          class="inline-flex items-center gap-10 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]/75">
+          <span>{{ topic }}</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--primary)]" aria-hidden="true"></span>
+        </span>
+        }
+        @for (topic of marqueeTopics; track 'dup-' + $index) {
+        <span
+          class="inline-flex items-center gap-10 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.16em] text-[var(--text-secondary)]/75"
+          aria-hidden="true">
+          <span>{{ topic }}</span>
+          <span class="h-1.5 w-1.5 rounded-full bg-[var(--primary)]"></span>
+        </span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       3. ANIMATED IMPACT COUNTERS
+  ========================= -->
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+      @for (stat of impactStats; track stat.label; let idx = $index) {
+      <div appScrollReveal="up" [revealDelay]="idx * 70"
+        class="rounded-[var(--radius-lg)] border border-[rgba(217,201,255,0.22)] bg-gradient-to-b from-[rgba(34,34,59,0.45)] to-[rgba(10,10,18,0.92)] px-4 py-4 text-center shadow-[0_6px_20px_rgba(122,92,255,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(122,92,255,0.55)] hover:shadow-[0_10px_28px_rgba(122,92,255,0.22)]">
+        <div class="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+          <app-animated-counter [target]="stat.target" [suffix]="stat.suffix"></app-animated-counter>
+        </div>
+        <p class="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)]/80">
+          {{ stat.label }}
+        </p>
+      </div>
+      }
+    </div>
+  </section>
+
+  <!-- ========================
+       4. ANIMATED ECOSYSTEM ORBIT (Show, Don't Tell)
+  ========================= -->
+  <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-12">
+    <div class="mb-4 text-center" appScrollReveal="up">
+      <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+        Connected Ecosystem
+      </span>
+      <h2 class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Six Pillars. <span class="text-gradient-animated">One Core.</span>
+      </h2>
+    </div>
+
+    <div appScrollReveal="scale" [revealDelay]="80">
+      <app-ecosystem-orbit></app-ecosystem-orbit>
+    </div>
+  </section>
+
+  <!-- ========================
+       5. VISUAL SHOWCASE BENTO (Image-first, ultra crisp)
+  ========================= -->
+  <section id="communities" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-10 sm:px-6 lg:py-14">
+    <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end" appScrollReveal="up">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+          Built for Real Collaboration
+        </span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Everything in <span class="text-gradient-animated">One Hub</span>
+        </h2>
+      </div>
+      <a routerLink="/explore"
+        class="group inline-flex items-center gap-2 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--primary)]">
+        Explore Spaces
+        <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none"
+          aria-hidden="true">
+          <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-12">
+      <!-- Wide Featured Card -->
+      <div class="md:col-span-7 md:h-[360px]" appScrollReveal="up" [revealDelay]="60">
+        <app-visual-showcase-card image="/images/team-studio.jpg" badge="Communities & Q&A"
+          title="Topic Spaces & Verified Answers"
+          caption="Public, restricted, and private communities with structured Q&A."></app-visual-showcase-card>
+      </div>
+
+      <!-- Right Tall Card -->
+      <div class="md:col-span-5 md:h-[360px]" appScrollReveal="up" [revealDelay]="160">
+        <app-visual-showcase-card image="/images/live-session.jpg" badge="Live Sessions" [liveDot]="true"
+          title="Real-Time Chat & Calls"
+          caption="SignalR presence, WebRTC calls, and hosted discussions."></app-visual-showcase-card>
+      </div>
+
+      <!-- Full Width AI Spotlight -->
+      <div class="md:col-span-12 md:h-[320px]" appScrollReveal="scale" [revealDelay]="120">
+        <app-visual-showcase-card image="/images/ai-core.jpg" badge="Connectify AI · RAG"
+          title="Context-Aware Intelligence"
+          caption="Summaries, roadmaps, and code explanations grounded in permitted community knowledge."></app-visual-showcase-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       6. AUTO-PLAYING MEMBER JOURNEY FLOW
+  ========================= -->
+  <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-14">
+    <div class="mb-7 text-center" appScrollReveal="up">
+      <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+        Step-by-Step Motion
+      </span>
+      <h2 class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Your Connectify <span class="text-gradient-animated">Journey</span>
+      </h2>
+    </div>
+
+    <div appScrollReveal="up" [revealDelay]="80">
+      <app-journey-flow></app-journey-flow>
+    </div>
+  </section>
+
+  <!-- ========================
+       7. INTERACTIVE PILLAR SWITCHER (Appinventiv Tabs Pattern)
+  ========================= -->
+  <section id="features" class="scroll-mt-20 border-y border-[rgba(217,201,255,0.1)] bg-[rgba(34,34,59,0.16)]">
+    <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-16">
+      <div class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end" appScrollReveal="up">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+            Interactive Preview
+          </span>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            How Connectify Works
+          </h2>
+        </div>
+
+        <!-- Clean Animated Tabs -->
+        <div class="flex flex-wrap gap-2 rounded-full border border-[rgba(217,201,255,0.18)] bg-black/60 p-1.5"
+          role="tablist" aria-label="Platform capabilities">
+          @for (pillar of pillars; track pillar.id) {
+          <button type="button" role="tab" [attr.aria-selected]="activePillarId() === pillar.id"
+            (click)="selectPillar(pillar.id)"
+            class="rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300" [class]="
+                activePillarId() === pillar.id
+                  ? 'bg-[var(--primary)] text-white shadow-[0_0_16px_rgba(122,92,255,0.5)]'
+                  : 'text-[var(--text-secondary)]/80 hover:text-[var(--text-primary)]'
+              ">
+            {{ pillar.tabLabel }}
+          </button>
+          }
+        </div>
+      </div>
+
+      <!-- Active Tab Showcase (Single clean split card) -->
+      @let current = activePillar();
+      <div [attr.data-key]="current.id"
+        class="pillar-panel mt-8 grid items-center gap-6 overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.16)] bg-black/75 p-4 md:grid-cols-12 md:p-6">
+        <div class="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-lg)] md:col-span-7">
+          <img [src]="current.image" [alt]="current.title"
+            class="h-full w-full object-cover transition-transform duration-700 hover:scale-105" />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/50 via-transparent to-[rgba(122,92,255,0.14)]"
+            aria-hidden="true"></div>
+        </div>
+
+        <div class="px-2 md:col-span-5">
+          <span class="font-mono-code text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
+            {{ current.eyebrow }}
+          </span>
+          <h3 class="mt-2.5 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            {{ current.title }}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+            {{ current.tagline }}
+          </p>
+
+          <ul class="mt-5 space-y-2.5">
+            @for (point of current.highlights; track point) {
+            <li class="flex items-center gap-2.5 text-sm font-medium text-[var(--text-secondary)]">
+              <span
+                class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(122,92,255,0.2)] text-[var(--primary)]">
+                <svg class="h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </span>
+              {{ point }}
+            </li>
+            }
+          </ul>
+
+          <a routerLink="/auth/register"
+            class="group mt-7 inline-flex items-center gap-2 rounded-full border border-[rgba(217,201,255,0.3)] px-5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-all duration-300 hover:border-[var(--primary)] hover:bg-[var(--primary)]">
+            {{ current.ctaLabel }}
+            <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16"
+              fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       8. ANIMATED ROLE & TRUST ACCESS BARS
+  ========================= -->
+  <section id="roles" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-12 sm:px-6 lg:py-14">
+    <div class="mb-7 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-end" appScrollReveal="up">
+      <div>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+          Scoped Access Control
+        </span>
+        <h2 class="mt-1.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Built on <span class="text-gradient-animated">Trust &amp; Roles</span>
+        </h2>
+      </div>
+      <p class="text-xs text-[var(--text-muted)]">
+        Tap a role to see its live access scope.
+      </p>
+    </div>
+
+    <div appScrollReveal="up" [revealDelay]="80">
+      <app-role-access-preview></app-role-access-preview>
+    </div>
+  </section>
+
+  <!-- ========================
+       9. ULTRA-CLEAN 3-RELEASE ROADMAP
+  ========================= -->
+  <section id="roadmap" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6">
+    <div class="text-center" appScrollReveal="up">
+      <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+        Product Roadmap
+      </span>
+      <h2 class="mt-2 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+        Built in Three Focused Waves
+      </h2>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      @for (tile of releaseTiles; track tile.step; let idx = $index) {
+      <div appScrollReveal="up" [revealDelay]="idx * 100"
+        class="group relative overflow-hidden rounded-[var(--radius-xl)] p-6 transition-all duration-500 hover:-translate-y-1.5"
+        [class]="
+            tile.featured
+              ? 'border border-[var(--primary)] bg-gradient-to-b from-[rgba(122,92,255,0.2)] to-[rgba(10,10,18,0.96)] shadow-[0_18px_42px_rgba(122,92,255,0.18)]'
+              : 'surface-card'
+          ">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-code text-2xl font-bold text-[var(--primary)]/80">
+            {{ tile.step }}
+          </span>
+          <span
+            class="rounded-full border border-[rgba(217,201,255,0.2)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+            {{ tile.status }}
+          </span>
+        </div>
+
+        <h3 class="mt-4 text-xl font-bold text-[var(--text-primary)]">
+          {{ tile.name }}
+        </h3>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          @for (chip of tile.chips; track chip) {
+          <span
+            class="rounded-full bg-[rgba(0,0,0,0.55)] border border-[rgba(217,201,255,0.14)] px-3 py-1 text-[11px] font-medium text-[var(--text-secondary)]">
+            {{ chip }}
+          </span>
+          }
+        </div>
+      </div>
+      }
+    </div>
+  </section>
+
+  <!-- ========================
+       7. CINEMATIC FINAL CTA
+  ========================= -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 sm:px-6" appScrollReveal="scale">
+    <div
+      class="cta-banner relative overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(122,92,255,0.45)] bg-black px-6 py-14 text-center sm:px-10">
+      <img src="/images/ai-core.jpg" alt="" aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-28" />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/70"
+        aria-hidden="true"></div>
+      <div
+        class="orb-float pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[rgba(122,92,255,0.28)] blur-[90px]"
+        aria-hidden="true"></div>
+
+      <div class="relative z-10 mx-auto max-w-xl">
+        <h2 class="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          Ready to Join <span class="text-gradient-animated">Connectify</span>?
+        </h2>
+        <p class="mt-3 text-sm text-[var(--text-secondary)]/85 sm:text-base">
+          Create your account to collaborate, or browse public spaces as a guest.
+        </p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          <a routerLink="/auth/register"
+            class="group inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-7 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(122,92,255,0.5)] transition-all duration-300 hover:bg-[var(--primary-hover)]">
+            Create Account
+            <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16"
+              fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a routerLink="/auth/login"
+            class="rounded-full border border-[rgba(217,201,255,0.35)] bg-black/50 px-7 py-3 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-md transition-all hover:border-[var(--primary)]">
+            Sign In
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

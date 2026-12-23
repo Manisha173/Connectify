@@ -1,0 +1,4 @@
+import { Component, forwardRef, Input } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+@Component({selector:'app-checkbox',standalone:true,providers:[{provide:NG_VALUE_ACCESSOR,useExisting:forwardRef(()=>CheckboxComponent),multi:true}],template:`<label class="inline-flex items-center gap-2 text-sm text-[#D9C9FF]"><input type="checkbox" class="accent-[#7A5CFF]" [checked]="checked" [disabled]="disabled" (change)="update($event)" (blur)="onTouched()"/>{{label}}</label>`})
+export class CheckboxComponent implements ControlValueAccessor { @Input() label=''; @Input() disabled=false; checked=false; private onChange=(v:boolean)=>{}; onTouched=()=>{}; writeValue(v:boolean){this.checked=!!v;} registerOnChange(fn:any){this.onChange=fn;} registerOnTouched(fn:any){this.onTouched=fn;} setDisabledState(v:boolean){this.disabled=v;} update(e:Event){this.checked=(e.target as HTMLInputElement).checked;this.onChange(this.checked);} }

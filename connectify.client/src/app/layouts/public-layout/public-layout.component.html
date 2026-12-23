@@ -1,1 +1,7 @@
-<p>public-layout works!</p>
+<div class="min-h-screen flex flex-col bg-[var(--app-bg)] text-[var(--text-primary)]">
+  <app-public-navbar></app-public-navbar>
+  <main class="flex-1">
+    <router-outlet></router-outlet>
+  </main>
+  <app-public-footer></app-public-footer>
+</div>

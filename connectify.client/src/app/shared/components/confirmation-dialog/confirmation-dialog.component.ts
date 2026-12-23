@@ -1,0 +1,4 @@
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+@Component({selector:'app-confirmation-dialog',standalone:true,template:`
+@if(open){<div class="fixed inset-0 z-50 flex items-center justify-center bg-black p-4"><div role="alertdialog" aria-modal="true" class="w-full max-w-md rounded-xl border border-[#D9C9FF] bg-black p-6"><h2 class="text-lg font-semibold text-[#F5F0FF]">{{title}}</h2><p class="my-4 text-sm text-[#D9C9FF]">{{message}}</p><div class="flex justify-end gap-3"><button class="rounded-lg border border-[#D9C9FF] px-4 py-2 text-[#D9C9FF]" (click)="cancel.emit()">Cancel</button><button class="rounded-lg bg-[#7A5CFF] px-4 py-2 text-[#F5F0FF]" (click)="confirm.emit()">Confirm</button></div></div></div>}`})
+export class ConfirmationDialogComponent { @Input() open=false; @Input() title='Confirm action'; @Input() message='Are you sure?'; @Output() confirm=new EventEmitter<void>(); @Output() cancel=new EventEmitter<void>(); }

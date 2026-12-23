@@ -1,2 +1,374 @@
 /* You can add global styles to this file, and also import other style files */
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+/* =====================================
+   CONNECTIFY - GLOBAL DESIGN SYSTEM
+===================================== */
+
+:root {
+  /* Background */
+  --app-bg: #000000;
+
+  /* Brand colors */
+  --primary: #7A5CFF;
+  --primary-hover: #5B3CE6;
+
+  /* Text colors */
+  --text-primary: #F5F0FF;
+  --text-secondary: #D9C9FF;
+  --text-muted: #6B7280;
+
+  /* Accent colors */
+  --accent-dark: #22223B;
+  --accent-lavender: #F5F0FF;
+  --border-color: #D9C9FF;
+
+  /* Status colors */
+  --success: #22C55E;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+
+  /* Typography */
+  --font-primary: 'Inter', sans-serif;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Transitions */
+  --transition: all 0.25s ease;
+}
+
+/* Global reset (inside @layer base so Tailwind v4 utilities take precedence) */
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    min-height: 100%;
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+  }
+
+  body {
+    min-height: 100%;
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Smooth reusable surface helpers aligned with Connectify theme tokens */
+.surface-card {
+  background: linear-gradient(180deg, rgba(34, 34, 59, 0.42) 0%, rgba(10, 10, 18, 0.92) 100%);
+  border: 1px solid rgba(217, 201, 255, 0.16);
+  border-radius: var(--radius-lg);
+  transition: var(--transition);
+}
+
+.surface-card:hover {
+  border-color: rgba(122, 92, 255, 0.55);
+  box-shadow: 0 12px 32px rgba(122, 92, 255, 0.12);
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(217, 201, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 201, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(600px circle at 22% 18%, rgba(122, 92, 255, 0.22), transparent 60%),
+    radial-gradient(500px circle at 82% 28%, rgba(91, 60, 230, 0.16), transparent 60%);
+}
+
+/* =====================================
+   CONNECTIFY MOTION & SCROLL SYSTEM
+===================================== */
+
+/* Scroll Reveal (paired with appScrollReveal directive) */
+.reveal-init {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-28px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(28px, 0, 0);
+}
+
+.reveal-scale {
+  transform: scale(0.94);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Hero staggered load animations */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 { animation-delay: 0.08s; }
+.hero-delay-2 { animation-delay: 0.2s; }
+.hero-delay-3 { animation-delay: 0.34s; }
+.hero-delay-4 { animation-delay: 0.48s; }
+
+/* Slow cinematic hero background zoom */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: kenBurns 18s ease-in-out infinite;
+}
+
+/* Floating ambient glow orb */
+@keyframes floatOrb {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -22px, 0) scale(1.08);
+  }
+}
+
+.orb-float {
+  animation: floatOrb 10s ease-in-out infinite;
+}
+
+.orb-float-slow {
+  animation: floatOrb 14s ease-in-out infinite reverse;
+}
+
+/* Flowing gradient text */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.text-gradient-animated {
+  background: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    var(--text-secondary) 40%,
+    var(--primary) 75%,
+    var(--primary-hover) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 6s ease infinite;
+}
+
+/* Infinite marquee ticker */
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-init,
+  .hero-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hero-ken-burns,
+  .orb-float,
+  .orb-float-slow,
+  .text-gradient-animated,
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* Links */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Buttons */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Form elements */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: var(--text-primary);
+}
+
+/* Selection */
+
+::selection {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+/* Primary Button */
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  border: 1px solid var(--primary);
+  padding: 11px 22px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+/* Outline Button */
+
+.btn-outline {
+  background: #000000;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  padding: 11px 22px;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.btn-outline:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Common Card */
+
+.common-card {
+  background: #000000;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+/* Common Heading */
+
+.page-heading {
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.section-heading {
+  color: var(--text-secondary);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* Common Input */
+
+.form-control {
+  width: 100%;
+  background: #000000;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}

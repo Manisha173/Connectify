@@ -1,0 +1,18 @@
+.pillar-panel {
+  animation: pillarFade 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pillarFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.cta-banner {
+  box-shadow: 0 24px 64px rgba(122, 92, 255, 0.22);
+}

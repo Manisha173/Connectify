@@ -1,1 +1,124 @@
-<p>about works!</p>
+<div class="min-h-screen bg-[var(--app-bg)] text-[var(--text-primary)]">
+  <app-page-hero
+    eyebrow="About Connectify"
+    title="Built for Learning,"
+    highlight="Not Noise"
+    image="/images/hero-bg.jpg"
+  >
+    <div class="flex flex-wrap justify-center gap-3">
+      <a
+        routerLink="/public-communities"
+        class="rounded-full bg-[var(--primary)] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_0_24px_rgba(122,92,255,0.45)] transition-all hover:bg-[var(--primary-hover)]"
+      >
+        Explore Spaces
+      </a>
+      <a
+        routerLink="/contact"
+        class="rounded-full border border-[rgba(217,201,255,0.3)] bg-black/50 px-6 py-2.5 text-xs font-semibold text-[var(--text-primary)] backdrop-blur-md hover:border-[var(--primary)]"
+      >
+        Contact
+      </a>
+    </div>
+  </app-page-hero>
+
+  <!-- Compact Animated Counter Cards -->
+  <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+      @for (stat of stats; track stat.label; let idx = $index) {
+        <div
+          appScrollReveal="up"
+          [revealDelay]="idx * 70"
+          class="rounded-[var(--radius-lg)] border border-[rgba(217,201,255,0.22)] bg-gradient-to-b from-[rgba(34,34,59,0.45)] to-[rgba(10,10,18,0.92)] px-4 py-4 text-center shadow-[0_6px_20px_rgba(122,92,255,0.12)] transition-all hover:-translate-y-1 hover:border-[var(--primary)]"
+        >
+          <div class="text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl">
+            <app-animated-counter [target]="stat.target" [suffix]="stat.suffix"></app-animated-counter>
+          </div>
+          <p class="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)]/80">
+            {{ stat.label }}
+          </p>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- Visual Cinematic Story Frames (Images Tell the Story!) -->
+  <section class="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 lg:space-y-10 lg:py-12">
+    @for (frame of frames; track frame.step) {
+      <div
+        class="grid items-center gap-6 overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.16)] bg-[rgba(12,12,22,0.85)] p-3.5 md:grid-cols-12 md:p-5"
+        [appScrollReveal]="frame.reverse ? 'right' : 'left'"
+      >
+        <div
+          class="group relative aspect-[16/10] overflow-hidden rounded-[var(--radius-lg)] md:col-span-7"
+          [class.md:order-2]="frame.reverse"
+        >
+          <img
+            [src]="frame.image"
+            [alt]="frame.title"
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-black/45 via-transparent to-[rgba(122,92,255,0.14)]"
+            aria-hidden="true"
+          ></div>
+        </div>
+
+        <div class="px-2 md:col-span-5" [class.md:order-1]="frame.reverse">
+          <span class="font-mono-code text-xs font-bold text-[var(--primary)]">
+            {{ frame.step }}
+          </span>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            {{ frame.title }}
+          </h2>
+          <p class="mt-2 text-sm text-[var(--text-muted)]">
+            {{ frame.caption }}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            @for (chip of frame.chips; track chip) {
+              <span
+                class="rounded-full border border-[rgba(122,92,255,0.35)] bg-[rgba(122,92,255,0.14)] px-3 py-1 text-[11px] font-semibold text-[var(--text-secondary)]"
+              >
+                {{ chip }}
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </section>
+
+  <!-- Visual Animated Orbit (Explains the Platform Without Paragraphs) -->
+  <section class="border-y border-[rgba(217,201,255,0.1)] bg-[rgba(34,34,59,0.14)] py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="mb-4 text-center" appScrollReveal="up">
+        <h2 class="text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          One <span class="text-gradient-animated">Connected Core</span>
+        </h2>
+      </div>
+      <div appScrollReveal="scale">
+        <app-ecosystem-orbit></app-ecosystem-orbit>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sleek Infinite Tech Marquee -->
+  <section class="marquee-wrapper py-6" aria-label="Technology stack">
+    <div class="marquee-mask overflow-hidden">
+      <div class="marquee-track items-center gap-10 pr-10">
+        @for (tech of techMarquee; track $index) {
+          <span class="inline-flex items-center gap-10 whitespace-nowrap font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]/75">
+            <span>{{ tech }}</span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--primary)]"></span>
+          </span>
+        }
+        @for (tech of techMarquee; track 'dup-' + $index) {
+          <span class="inline-flex items-center gap-10 whitespace-nowrap font-mono-code text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)]/75" aria-hidden="true">
+            <span>{{ tech }}</span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--primary)]"></span>
+          </span>
+        }
+      </div>
+    </div>
+  </section>
+</div>

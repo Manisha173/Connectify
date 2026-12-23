@@ -34,9 +34,10 @@ export const routes: Routes = [
     ],
   },
   //OnBoarding Panel
+  // Onboarding Panel
   {
     path: 'onboarding',
-    loadComponent: () =>
+    loadChildren: () =>
       import('./features/onboarding/onboarding.routes').then(
         (m) => m.ONBOARDING_ROUTES,
       ),

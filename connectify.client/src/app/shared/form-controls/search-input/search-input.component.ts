@@ -1,0 +1,4 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+@Component({selector:'app-search-input',standalone:true,template:`
+<div class="flex items-center gap-2 rounded-lg border border-[#D9C9FF] px-3 focus-within:border-[#7A5CFF]"><span class="text-[#6B7280]">⌕</span><input class="min-w-0 flex-1 bg-black py-2.5 text-sm text-[#F5F0FF] outline-none" [placeholder]="placeholder" [value]="value" (input)="onInput($event)"/><button type="button" class="text-xs text-[#D9C9FF]" (click)="clear()" [hidden]="!value">Clear</button></div>`})
+export class SearchInputComponent { @Input() placeholder='Search...'; @Input() value=''; @Output() valueChange=new EventEmitter<string>(); onInput(e:Event){this.value=(e.target as HTMLInputElement).value;this.valueChange.emit(this.value);} clear(){this.value='';this.valueChange.emit('');} }

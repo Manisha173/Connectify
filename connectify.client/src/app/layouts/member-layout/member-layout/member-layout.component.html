@@ -1,1 +1,9 @@
-<p>member-layout works!</p>
+<div class="min-h-screen flex flex-col">
+  <app-navbar></app-navbar>
+  <div class="flex flex-1">
+    <app-sidebar></app-sidebar>
+    <main class="flex-1 p-6 bg-gray-50">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
