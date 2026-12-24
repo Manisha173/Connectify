@@ -25,4 +25,4 @@ namespace Connectify.Api.Controllers
             return Ok(ApiResponse<string>.SuccessResponse(data: "SQL Server connected successfully.",message: "Database connection successful."));
         }
     }
-}
+}   
