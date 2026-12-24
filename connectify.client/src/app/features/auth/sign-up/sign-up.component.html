@@ -1,1 +1,525 @@
-<p>sign-up works!</p>
+<div class="relative flex w-full items-center justify-center py-4">
+  <!-- Ambient Floating Dots Animation (ONLY background animation) -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+    <span class="dot dot-1"></span>
+    <span class="dot dot-2"></span>
+    <span class="dot dot-3"></span>
+    <span class="dot dot-4"></span>
+    <span class="dot dot-5"></span>
+    <span class="dot dot-6"></span>
+    <span class="dot dot-7"></span>
+    <span class="dot dot-8"></span>
+    <span class="dot dot-9"></span>
+    <span class="dot dot-10"></span>
+  </div>
+
+  <!-- Compact Landscape 2-Step Register Card -->
+  <section
+    class="register-card relative z-10 grid w-full max-w-[820px] overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.2)] bg-[rgba(9,9,16,0.92)] shadow-[0_20px_56px_rgba(122,92,255,0.16)] backdrop-blur-2xl md:grid-cols-12"
+  >
+    <!-- Subtle top violet hairline -->
+    <div
+      class="pointer-events-none absolute inset-x-10 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/80 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Left Compact Visual Panel + Live Step Tracker -->
+    <div class="relative hidden flex-col justify-between overflow-hidden bg-[var(--accent-dark)] p-6 md:col-span-4 md:flex">
+      <img
+        src="/images/team-studio.jpg"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-50"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/35"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(217,201,255,0.28)] bg-black/65 backdrop-blur-md">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M7 8.5L12 5.5L17 8.5V15.5L12 18.5L7 15.5V8.5Z"
+            stroke="var(--border-color)"
+            stroke-opacity="0.55"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <circle cx="12" cy="5.5" r="2.2" fill="var(--primary)" />
+          <circle cx="7" cy="15.5" r="2" fill="var(--text-primary)" />
+          <circle cx="17" cy="15.5" r="2" fill="var(--text-secondary)" />
+          <path
+            d="M12 7.7V12M12 12L8.6 14.3M12 12L15.4 14.3"
+            stroke="var(--primary)"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <div class="relative z-10">
+        <h2 class="text-2xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">
+          Join <span class="text-gradient-animated">Connectify.</span>
+        </h2>
+        <p class="mt-1.5 text-[11px] leading-relaxed text-[var(--text-secondary)]/85">
+          Two quick steps to set up your learning profile.
+        </p>
+
+        <!-- Live Animated Step Indicator -->
+        <ol class="mt-5 space-y-2.5 border-t border-[rgba(217,201,255,0.16)] pt-4 text-[11px]">
+          <li class="flex items-center gap-2.5">
+            <span
+              class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-all duration-300"
+              [class]="
+                registered() || currentStep() > 1
+                  ? 'border-[var(--success)] bg-[rgba(34,197,94,0.2)] text-[var(--success)]'
+                  : 'border-[var(--primary)] bg-[var(--primary)] text-white'
+              "
+            >
+              @if (registered() || currentStep() > 1) { ✓ } @else { 1 }
+            </span>
+            <span [class]="currentStep() === 1 && !registered() ? 'font-semibold text-[var(--text-primary)]' : 'text-[var(--text-secondary)]/75'">
+              Account details
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <span
+              class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-all duration-300"
+              [class]="
+                registered()
+                  ? 'border-[var(--success)] bg-[rgba(34,197,94,0.2)] text-[var(--success)]'
+                  : currentStep() === 2
+                    ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
+                    : 'border-[rgba(217,201,255,0.3)] bg-black/40 text-[var(--text-muted)]'
+              "
+            >
+              @if (registered()) { ✓ } @else { 2 }
+            </span>
+            <span [class]="currentStep() === 2 && !registered() ? 'font-semibold text-[var(--text-primary)]' : 'text-[var(--text-secondary)]/75'">
+              Personal info
+            </span>
+          </li>
+
+          <li class="flex items-center gap-2.5">
+            <span
+              class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-all duration-300"
+              [class]="
+                registered()
+                  ? 'border-[var(--primary)] bg-[var(--primary)] text-white'
+                  : 'border-[rgba(217,201,255,0.3)] bg-black/40 text-[var(--text-muted)]'
+              "
+            >
+              3
+            </span>
+            <span [class]="registered() ? 'font-semibold text-[var(--text-primary)]' : 'text-[var(--text-muted)]'">
+              Verify email
+            </span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Right Compact 2-Step Form Panel -->
+    <div class="flex flex-col justify-center p-5 sm:p-6 md:col-span-8">
+      @if (!registered()) {
+        <div class="mb-3 flex items-center justify-between gap-2">
+          <div>
+            <h1 class="text-xl font-bold tracking-tight text-[var(--text-primary)]">
+              Create account
+            </h1>
+            <p class="text-[11px] text-[var(--text-muted)]">
+              Step {{ currentStep() }} of 2 —
+              {{ currentStep() === 1 ? 'Account credentials' : 'Personal details' }}
+            </p>
+          </div>
+          <a
+            routerLink="/auth/login"
+            class="text-[11px] font-medium text-[var(--primary)] transition-colors hover:text-[var(--text-secondary)]"
+          >
+            Sign in →
+          </a>
+        </div>
+
+        <!-- Mobile Progress Bar -->
+        <div class="mb-3.5 grid grid-cols-2 gap-1.5 md:hidden">
+          <span class="h-1 rounded-full bg-[var(--primary)]"></span>
+          <span
+            class="h-1 rounded-full transition-colors duration-300"
+            [class]="currentStep() === 2 ? 'bg-[var(--primary)]' : 'bg-[rgba(217,201,255,0.16)]'"
+          ></span>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+          @if (currentStep() === 1) {
+            <div class="step-panel space-y-2.5">
+              <!-- Compact OAuth Row -->
+              <app-social-auth-buttons
+                mode="signup"
+                [compact]="true"
+                [loadingProvider]="oauthLoading()"
+                (selected)="onOAuthSignUp($event)"
+              ></app-social-auth-buttons>
+
+              <div class="flex items-center gap-3 py-0.5 text-[10px] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                <span class="h-px flex-1 bg-[rgba(217,201,255,0.14)]"></span>
+                <span>or</span>
+                <span class="h-px flex-1 bg-[rgba(217,201,255,0.14)]"></span>
+              </div>
+
+              <!-- Name & Username -->
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                <div>
+                  <input
+                    type="text"
+                    formControlName="fullName"
+                    autocomplete="name"
+                    placeholder="Full name *"
+                    aria-label="Full name"
+                    class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                    [class.border-[var(--danger)]]="hasError('fullName')"
+                    [class.border-[rgba(34,197,94,0.55)]]="isValid('fullName')"
+                  />
+                  @if (hasError('fullName')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">2–80 characters required</p>
+                  }
+                </div>
+
+                <div>
+                  <div class="group relative">
+                    <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[var(--text-muted)] transition-colors group-focus-within:text-[var(--primary)]">&#64;</span>
+                    <input
+                      type="text"
+                      formControlName="username"
+                      autocomplete="username"
+                      placeholder="Username *"
+                      aria-label="Username"
+                      class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 py-2 pl-7 pr-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                      [class.border-[var(--danger)]]="hasError('username')"
+                      [class.border-[rgba(34,197,94,0.55)]]="isValid('username')"
+                    />
+                  </div>
+                  @if (hasError('username')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">3–30 chars (letters, numbers, _)</p>
+                  }
+                </div>
+              </div>
+
+              <!-- Email & Contact -->
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                <div>
+                  <input
+                    type="email"
+                    formControlName="email"
+                    autocomplete="email"
+                    placeholder="Email address *"
+                    aria-label="Email address"
+                    class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                    [class.border-[var(--danger)]]="hasError('email')"
+                    [class.border-[rgba(34,197,94,0.55)]]="isValid('email')"
+                  />
+                  @if (hasError('email')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Valid email required</p>
+                  }
+                </div>
+
+                <div>
+                  <input
+                    type="tel"
+                    formControlName="contact"
+                    autocomplete="tel"
+                    placeholder="Contact number *"
+                    aria-label="Contact number"
+                    class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                    [class.border-[var(--danger)]]="hasError('contact')"
+                    [class.border-[rgba(34,197,94,0.55)]]="isValid('contact')"
+                  />
+                  @if (hasError('contact')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">10–15 digits required</p>
+                  }
+                </div>
+              </div>
+
+              <!-- Password & Confirm Password -->
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                <div>
+                  <div class="relative">
+                    <input
+                      [type]="showPassword() ? 'text' : 'password'"
+                      formControlName="password"
+                      (input)="onPasswordInput()"
+                      autocomplete="new-password"
+                      placeholder="Password (min 8) *"
+                      aria-label="Password"
+                      class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 py-2 pl-3 pr-8 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                      [class.border-[var(--danger)]]="hasError('password')"
+                      [class.border-[rgba(34,197,94,0.55)]]="isValid('password')"
+                    />
+                    <button
+                      type="button"
+                      (click)="togglePassword()"
+                      [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                      class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-secondary)]"
+                    >
+                      @if (!showPassword()) {
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                        </svg>
+                      } @else {
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <path d="M4 4l16 16M9.9 5.9A9.6 9.6 0 0112 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 01-3.1 4M6.6 6.7C4.2 8.5 2.5 12 2.5 12s3.5 6.5 9.5 6.5c1.5 0 2.9-.3 4.1-.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        </svg>
+                      }
+                    </button>
+                  </div>
+                  @if (hasError('password')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Minimum 8 characters</p>
+                  }
+                </div>
+
+                <div>
+                  <input
+                    [type]="showPassword() ? 'text' : 'password'"
+                    formControlName="confirmPassword"
+                    autocomplete="new-password"
+                    placeholder="Confirm password *"
+                    aria-label="Confirm password"
+                    class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                    [class.border-[var(--danger)]]="hasError('confirmPassword') || hasMismatch()"
+                  />
+                  @if (hasMismatch()) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Passwords do not match</p>
+                  } @else if (hasError('confirmPassword')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Required</p>
+                  }
+                </div>
+              </div>
+
+              <!-- Live Strength Bar -->
+              @let strength = passwordStrength();
+              @if (strength.score > 0) {
+                <div class="flex items-center gap-2">
+                  <div class="grid flex-1 grid-cols-4 gap-1">
+                    @for (bar of [1, 2, 3, 4]; track bar) {
+                      <span
+                        class="h-1 rounded-full transition-all duration-300"
+                        [class]="bar <= strength.score ? strength.colorClass : 'bg-[rgba(217,201,255,0.12)]'"
+                      ></span>
+                    }
+                  </div>
+                  <span class="font-mono-code text-[10px] text-[var(--text-secondary)]">
+                    {{ strength.label }}
+                  </span>
+                </div>
+              }
+
+              <button
+                type="button"
+                (click)="goToStep2()"
+                class="smooth-btn group mt-1 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(122,92,255,0.42)] hover:bg-[var(--primary-hover)] hover:shadow-[0_0_28px_rgba(122,92,255,0.62)]"
+              >
+                <span>Continue to Personal Details</span>
+                <svg class="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          } @else {
+            <div class="step-panel space-y-2.5">
+              <!-- DOB & Gender -->
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                <div>
+                  <label for="reg-dob" class="mb-1 block text-[10px] font-medium uppercase tracking-wider text-[var(--text-secondary)]/75">
+                    Date of Birth *
+                  </label>
+                  <input
+                    id="reg-dob"
+                    type="date"
+                    [max]="maxDob"
+                    formControlName="dob"
+                    class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] text-[var(--text-primary)] outline-none [color-scheme:dark]"
+                    [class.border-[var(--danger)]]="hasError('dob')"
+                    [class.border-[rgba(34,197,94,0.55)]]="isValid('dob')"
+                  />
+                  @if (hasError('dob')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Date of birth required</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="reg-gender" class="mb-1 block text-[10px] font-medium uppercase tracking-wider text-[var(--text-secondary)]/75">
+                    Gender *
+                  </label>
+                  <select
+                    id="reg-gender"
+                    formControlName="gender"
+                    class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/90 px-3 py-2 text-[13px] text-[var(--text-primary)] outline-none"
+                    [class.border-[var(--danger)]]="hasError('gender')"
+                    [class.border-[rgba(34,197,94,0.55)]]="isValid('gender')"
+                  >
+                    <option value="">Select gender</option>
+                    @for (g of genderOptions; track g) {
+                      <option [value]="g">{{ g }}</option>
+                    }
+                  </select>
+                  @if (hasError('gender')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Please select gender</p>
+                  }
+                </div>
+              </div>
+
+              <!-- Qualification & Pincode -->
+              <div class="grid gap-2.5 sm:grid-cols-2">
+                <div>
+                  <label for="reg-qual" class="mb-1 block text-[10px] font-medium uppercase tracking-wider text-[var(--text-secondary)]/75">
+                    Qualification *
+                  </label>
+                  <select
+                    id="reg-qual"
+                    formControlName="qualification"
+                    class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/90 px-3 py-2 text-[13px] text-[var(--text-primary)] outline-none"
+                    [class.border-[var(--danger)]]="hasError('qualification')"
+                    [class.border-[rgba(34,197,94,0.55)]]="isValid('qualification')"
+                  >
+                    <option value="">Select qualification</option>
+                    @for (q of qualificationOptions; track q) {
+                      <option [value]="q">{{ q }}</option>
+                    }
+                  </select>
+                  @if (hasError('qualification')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Please select qualification</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="reg-pincode" class="mb-1 block text-[10px] font-medium uppercase tracking-wider text-[var(--text-secondary)]/75">
+                    Pincode *
+                  </label>
+                  <input
+                    id="reg-pincode"
+                    type="text"
+                    maxlength="6"
+                    inputmode="numeric"
+                    formControlName="pincode"
+                    placeholder="6-digit pincode"
+                    class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                    [class.border-[var(--danger)]]="hasError('pincode')"
+                    [class.border-[rgba(34,197,94,0.55)]]="isValid('pincode')"
+                  />
+                  @if (hasError('pincode')) {
+                    <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Enter valid 6-digit pincode</p>
+                  }
+                </div>
+              </div>
+
+              <!-- Address -->
+              <div>
+                <label for="reg-address" class="mb-1 block text-[10px] font-medium uppercase tracking-wider text-[var(--text-secondary)]/75">
+                  Address *
+                </label>
+                <textarea
+                  id="reg-address"
+                  rows="2"
+                  formControlName="address"
+                  placeholder="House/Street, Area, City, State"
+                  class="smooth-input w-full resize-none rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] leading-snug text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                  [class.border-[var(--danger)]]="hasError('address')"
+                  [class.border-[rgba(34,197,94,0.55)]]="isValid('address')"
+                ></textarea>
+                @if (hasError('address')) {
+                  <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Enter your address (min 5 chars)</p>
+                }
+              </div>
+
+              <!-- Terms Checkbox -->
+              <div class="pt-0.5">
+                <label class="inline-flex cursor-pointer items-center gap-2 text-[11px] text-[var(--text-secondary)]/85 select-none">
+                  <input
+                    type="checkbox"
+                    formControlName="acceptTerms"
+                    class="h-3.5 w-3.5 shrink-0 rounded border border-[rgba(217,201,255,0.3)] bg-black accent-[var(--primary)]"
+                  />
+                  <span>
+                    I agree to the
+                    <a routerLink="/terms-conditions" class="text-[var(--primary)] hover:text-[var(--text-secondary)]">Terms</a>
+                    &amp;
+                    <a routerLink="/privacy-policy" class="text-[var(--primary)] hover:text-[var(--text-secondary)]">Privacy Policy</a>
+                  </span>
+                </label>
+                @if (hasError('acceptTerms')) {
+                  <p class="mt-0.5 pl-1 text-[10px] text-[var(--danger)]">Please accept terms to continue</p>
+                }
+              </div>
+
+              <!-- Back & Submit Actions -->
+              <div class="flex items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  (click)="goToStep1()"
+                  class="smooth-btn rounded-full border border-[rgba(217,201,255,0.28)] bg-black/60 px-5 py-2.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--primary)] hover:text-[var(--text-primary)]"
+                >
+                  ← Back
+                </button>
+                <button
+                  type="submit"
+                  [disabled]="loading() || oauthLoading() !== null"
+                  class="smooth-btn group inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(122,92,255,0.42)] hover:bg-[var(--primary-hover)] hover:shadow-[0_0_28px_rgba(122,92,255,0.62)] disabled:opacity-75"
+                >
+                  @if (loading()) {
+                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+                    <span>Creating account…</span>
+                  } @else {
+                    <span>Create Account</span>
+                    <svg class="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </form>
+      } @else {
+        <!-- Confirmation Preview -->
+        <div class="step-panel flex flex-col items-center py-6 text-center">
+          <span class="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(34,197,94,0.45)] bg-[rgba(34,197,94,0.14)] text-[var(--success)]">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h2 class="mt-3 text-lg font-bold text-[var(--text-primary)]">
+            Account Ready, {{ registeredName() }}!
+          </h2>
+          <p class="mt-1 text-[11px] text-[var(--text-secondary)]/85">
+            {{ registeredEmail() }}
+          </p>
+          @if (authMethod() !== 'credentials') {
+            <span class="mt-1.5 rounded-full border border-[rgba(122,92,255,0.4)] bg-[rgba(122,92,255,0.14)] px-2.5 py-0.5 font-mono-code text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+              OAuth · {{ authMethod() }}
+            </span>
+          }
+          <p class="mt-2 max-w-[270px] text-[11px] leading-relaxed text-[var(--text-muted)]">
+            Frontend preview only — next step: email/OTP verification &amp; selecting interests.
+          </p>
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
+            <a
+              routerLink="/auth/email-verification"
+              [queryParams]="{ email: registeredEmail() }"
+              class="smooth-btn rounded-full bg-[var(--primary)] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[var(--primary-hover)]"
+            >
+              Verify Email
+            </a>
+            <button
+              type="button"
+              (click)="resetPreview()"
+              class="smooth-btn rounded-full border border-[rgba(217,201,255,0.3)] px-4 py-1.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--primary)]"
+            >
+              Back
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</div>

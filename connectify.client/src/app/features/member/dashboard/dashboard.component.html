@@ -1,1 +1,504 @@
-<p>dashboard works!</p>
+<div class="relative space-y-5">
+  <!-- Floating Action Toast -->
+  @if (toast()) {
+    <div class="toast-pop fixed bottom-6 right-6 z-50 rounded-full border border-[rgba(122,92,255,0.5)] bg-[#0c0c16]/95 px-4 py-2 text-xs font-semibold text-[var(--text-primary)] shadow-[0_12px_36px_rgba(122,92,255,0.3)] backdrop-blur-md">
+      ✦ {{ toast() }}
+    </div>
+  }
+
+  <!-- ========================
+       1. INSTAGRAM-STYLE TOPIC / LIVE PULSE RAIL
+  ========================= -->
+  <section class="surface-card p-3.5 sm:p-4">
+    <div class="no-scrollbar flex items-center gap-4 overflow-x-auto pb-0.5">
+      <!-- Create New Quick Pulse -->
+      <a
+        routerLink="/member/posts/create-post"
+        class="group flex shrink-0 flex-col items-center gap-1.5"
+      >
+        <div class="flex h-[60px] w-[60px] items-center justify-center rounded-full border border-dashed border-[rgba(217,201,255,0.4)] bg-[rgba(122,92,255,0.1)] text-[var(--primary)] transition-all duration-300 group-hover:scale-105 group-hover:border-[var(--primary)] group-hover:bg-[rgba(122,92,255,0.22)]">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-medium text-[var(--text-secondary)]">Share</span>
+      </a>
+
+      @for (story of stories; track story.id) {
+        <button
+          type="button"
+          (click)="openStory(story)"
+          class="group flex shrink-0 flex-col items-center gap-1.5 focus:outline-none"
+        >
+          <div class="relative rounded-full p-[2.5px] transition-transform duration-300 group-hover:scale-105" [class]="ringClass(story.ringStyle)">
+            <div class="rounded-full bg-black p-[2px]">
+              <img
+                [src]="story.image"
+                [alt]="story.name"
+                class="h-[52px] w-[52px] rounded-full object-cover"
+              />
+            </div>
+            @if (story.live) {
+              <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[var(--danger)] px-1.5 py-[1px] text-[8px] font-extrabold uppercase tracking-wider text-white ring-2 ring-black">
+                LIVE
+              </span>
+            }
+          </div>
+          <span class="max-w-[68px] truncate text-[11px] font-medium text-[var(--text-secondary)]/90 group-hover:text-[var(--text-primary)]">
+            {{ story.shortLabel }}
+          </span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <!-- Main Social Layout: Feed (8) + Sticky Discovery Rail (4) -->
+  <div class="grid items-start gap-5 lg:grid-cols-12">
+    <!-- ========================
+         LEFT / CENTER: SEARCH + COMPOSER + VISUAL FEED
+    ========================= -->
+    <div class="space-y-4 lg:col-span-8">
+      <!-- Magnetic Discovery Search + Topic Chips -->
+      <section class="surface-card p-4">
+        <div class="group relative">
+          <svg
+            class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-muted)] transition-colors duration-300 group-focus-within:text-[var(--primary)]"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.9" />
+            <path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+          <input
+            type="search"
+            [value]="searchQuery()"
+            (input)="onSearch($event)"
+            placeholder="Discover Angular 19, ASP.NET Core, AI & RAG, live rooms, experts..."
+            aria-label="Search feed"
+            class="smooth-input w-full rounded-full border border-[rgba(217,201,255,0.2)] bg-black/80 py-2.5 pl-11 pr-16 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none sm:text-[13px]"
+          />
+          @if (searchQuery()) {
+            <button
+              type="button"
+              (click)="searchQuery.set('')"
+              class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[var(--primary)] hover:text-[var(--text-secondary)]"
+            >
+              Clear
+            </button>
+          }
+        </div>
+
+        <!-- Scrollable Topic Pills -->
+        <div class="no-scrollbar mt-3 flex items-center gap-2 overflow-x-auto pb-0.5">
+          @for (topic of topics; track topic) {
+            <button
+              type="button"
+              (click)="activeTopic.set(topic)"
+              class="smooth-btn shrink-0 rounded-full px-3.5 py-1.5 text-[11px] font-semibold"
+              [class]="
+                activeTopic() === topic
+                  ? 'bg-[var(--primary)] text-white shadow-[0_0_16px_rgba(122,92,255,0.5)]'
+                  : 'border border-[rgba(217,201,255,0.16)] bg-black/60 text-[var(--text-secondary)]/85 hover:border-[var(--primary)] hover:text-[var(--text-primary)]'
+              "
+            >
+              {{ topic }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- Quick Social Composer Strip -->
+      <section class="surface-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <a
+          routerLink="/member/posts/create-post"
+          class="flex min-w-0 flex-1 items-center gap-3 text-xs text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]"
+        >
+          <app-user-avatar name="Manisha Sharma" size="sm"></app-user-avatar>
+          <span class="truncate">Share an insight, showcase, or ask a question…</span>
+        </a>
+
+        <div class="flex shrink-0 items-center gap-1.5">
+          <a
+            routerLink="/member/posts/create-post"
+            class="smooth-btn rounded-full border border-[rgba(217,201,255,0.18)] bg-black/60 px-3 py-1.5 text-[11px] font-semibold text-[var(--text-secondary)] hover:border-[var(--primary)] hover:text-[var(--text-primary)]"
+          >
+            Post
+          </a>
+          <a
+            routerLink="/member/questions/ask-questions"
+            class="smooth-btn rounded-full border border-[rgba(34,197,94,0.3)] bg-[rgba(34,197,94,0.1)] px-3 py-1.5 text-[11px] font-semibold text-[var(--success)] hover:bg-[rgba(34,197,94,0.2)]"
+          >
+            Q&amp;A
+          </a>
+          <a
+            routerLink="/member/ai-assistant"
+            class="smooth-btn rounded-full bg-[var(--primary)] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[var(--primary-hover)]"
+          >
+            ✦ Ask AI
+          </a>
+        </div>
+      </section>
+
+      <!-- Visual Social-Learning Feed -->
+      @if (filteredPosts().length > 0) {
+        <div class="space-y-4">
+          @for (post of filteredPosts(); track post.id) {
+            <article class="feed-card surface-card overflow-hidden">
+              <!-- Author Header -->
+              <div class="flex items-center justify-between gap-3 px-4 pt-4">
+                <div class="flex min-w-0 items-center gap-2.5">
+                  <app-user-avatar [name]="post.author" size="sm"></app-user-avatar>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="truncate text-xs font-bold text-[var(--text-primary)]">{{ post.author }}</span>
+                      @if (post.verified) {
+                        <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[rgba(245,158,11,0.18)] text-[9px] text-[var(--warning)]" title="Verified Expert">★</span>
+                      }
+                    </div>
+                    <p class="truncate text-[10px] text-[var(--text-muted)]">{{ post.community }} · {{ post.time }}</p>
+                  </div>
+                </div>
+
+                @if (post.solved) {
+                  <span class="shrink-0 rounded-full border border-[rgba(34,197,94,0.38)] bg-[rgba(34,197,94,0.12)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--success)]">
+                    Solved ✓
+                  </span>
+                } @else {
+                  <span class="shrink-0 rounded-full border border-[rgba(217,201,255,0.18)] bg-black/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                    {{ post.type }}
+                  </span>
+                }
+              </div>
+
+              <!-- Title + Short Copy -->
+              <div class="px-4 pt-3">
+                <h2 class="text-[15px] font-bold leading-snug text-[var(--text-primary)] sm:text-base">
+                  {{ post.title }}
+                </h2>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--text-muted)]">
+                  {{ post.body }}
+                </p>
+              </div>
+
+              <!-- Full-Bleed Rich Media Image -->
+              @if (post.image) {
+                <div class="group relative mt-3.5 aspect-[16/8.2] overflow-hidden bg-[var(--accent-dark)]" (dblclick)="!post.liked && toggleLike(post.id)">
+                  <img
+                    [src]="post.image"
+                    [alt]="post.title"
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                  <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+                    @for (tag of post.tags; track tag) {
+                      <button
+                        type="button"
+                        (click)="selectTrendingTag(tag)"
+                        class="rounded-full border border-[rgba(217,201,255,0.28)] bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-[var(--text-primary)] backdrop-blur-md hover:border-[var(--primary)]"
+                      >
+                        #{{ tag }}
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+
+              <!-- Interactive Live Poll -->
+              @if (post.pollOptions) {
+                <div class="mx-4 mt-3.5 space-y-2 rounded-[var(--radius-lg)] border border-[rgba(217,201,255,0.14)] bg-black/60 p-3.5">
+                  @for (opt of post.pollOptions; track opt.id) {
+                    <button
+                      type="button"
+                      (click)="votePoll(post.id, opt.id)"
+                      class="relative flex w-full items-center justify-between overflow-hidden rounded-[var(--radius-md)] border px-3.5 py-2 text-left text-xs transition-all"
+                      [class]="
+                        post.votedOptionId === opt.id
+                          ? 'border-[var(--primary)] text-[var(--text-primary)]'
+                          : 'border-[rgba(217,201,255,0.16)] text-[var(--text-secondary)] hover:border-[rgba(122,92,255,0.5)]'
+                      "
+                    >
+                      @if (post.votedOptionId) {
+                        <span
+                          class="pointer-events-none absolute inset-y-0 left-0 bg-[rgba(122,92,255,0.25)] transition-all duration-700 ease-out"
+                          [style.width.%]="pollPercent(opt.votes, post.pollOptions)"
+                        ></span>
+                      }
+                      <span class="relative z-10 font-medium">{{ opt.label }}</span>
+                      @if (post.votedOptionId) {
+                        <span class="relative z-10 font-mono-code text-[11px] font-bold text-[var(--text-primary)]">
+                          {{ pollPercent(opt.votes, post.pollOptions) }}%
+                        </span>
+                      }
+                    </button>
+                  }
+                  <p class="pt-0.5 text-[10px] text-[var(--text-muted)]">
+                    {{ pollTotal(post.pollOptions) }} votes
+                    @if (!post.votedOptionId) { · Tap an option to vote }
+                  </p>
+                </div>
+              }
+
+              <!-- Social Engagement Bar -->
+              <div class="flex items-center justify-between px-4 py-3 text-xs">
+                <div class="flex items-center gap-4">
+                  <button
+                    type="button"
+                    (click)="toggleLike(post.id)"
+                    class="inline-flex items-center gap-1.5 font-semibold transition-transform active:scale-90"
+                    [class]="post.liked ? 'text-[var(--danger)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'"
+                  >
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" [attr.fill]="post.liked ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.9">
+                      <path d="M12 20.5l-1.4-1.3C5.4 14.5 2 11.4 2 7.5A4.5 4.5 0 016.5 3c1.7 0 3.4.8 4.5 2.1h2C14.1 3.8 15.8 3 17.5 3A4.5 4.5 0 0122 7.5c0 3.9-3.4 7-8.6 11.7L12 20.5z" stroke-linejoin="round"/>
+                    </svg>
+                    <span>{{ post.likes }}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    (click)="toggleComments(post.id)"
+                    class="inline-flex items-center gap-1.5 font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+                  >
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v6a2.5 2.5 0 01-2.5 2.5H10l-4.5 3.5V15H6.5A2.5 2.5 0 014 12.5v-6z" stroke-linejoin="round"/>
+                    </svg>
+                    <span>{{ post.comments.length }}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    (click)="sharePost(post.title)"
+                    class="inline-flex items-center gap-1 text-[var(--text-muted)] transition-colors hover:text-[var(--primary)]"
+                    aria-label="Share post"
+                  >
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  (click)="toggleBookmark(post.id)"
+                  class="transition-transform active:scale-90"
+                  [class]="post.bookmarked ? 'text-[var(--warning)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'"
+                  aria-label="Save post"
+                >
+                  <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" [attr.fill]="post.bookmarked ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8">
+                    <path d="M6 4h12a1 1 0 011 1v15l-7-4-7 4V5a1 1 0 011-1z" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Expandable Quick Comment Drawer -->
+              @if (post.commentsOpen) {
+                <div class="border-t border-[rgba(217,201,255,0.1)] bg-black/50 px-4 py-3 space-y-2.5">
+                  @for (c of post.comments; track $index) {
+                    <div class="flex items-start gap-2 text-xs">
+                      <span class="font-semibold text-[var(--text-secondary)]">{{ c.author }}</span>
+                      <span class="flex-1 text-[var(--text-primary)]/90">{{ c.text }}</span>
+                      <span class="text-[10px] text-[var(--text-muted)]">{{ c.time }}</span>
+                    </div>
+                  }
+                  <div class="flex gap-2">
+                    <input
+                      #commentInput
+                      type="text"
+                      placeholder="Add a comment..."
+                      (keydown.enter)="addComment(post.id, commentInput)"
+                      class="smooth-input flex-1 rounded-full border border-[rgba(217,201,255,0.18)] bg-black/80 px-3.5 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                    />
+                    <button
+                      type="button"
+                      (click)="addComment(post.id, commentInput)"
+                      class="rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[11px] font-semibold text-white hover:bg-[var(--primary-hover)]"
+                    >
+                      Send
+                    </button>
+                  </div>
+                </div>
+              }
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="surface-card py-12 text-center">
+          <p class="text-sm font-bold text-[var(--text-primary)]">No matching posts yet</p>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">Try another topic or clear your search.</p>
+          <button
+            type="button"
+            (click)="resetDiscovery()"
+            class="smooth-btn mt-4 rounded-full bg-[var(--primary)] px-5 py-2 text-xs font-semibold text-white"
+          >
+            Back to For You
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- ========================
+         RIGHT STICKY DISCOVERY RAIL
+    ========================= -->
+    <aside class="space-y-4 lg:sticky lg:top-20 lg:col-span-4">
+      <!-- Mini Profile Reputation Card -->
+      <div class="surface-card overflow-hidden p-4">
+        <div class="flex items-center gap-3">
+          <app-user-avatar name="Manisha Sharma" size="md"></app-user-avatar>
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-bold text-[var(--text-primary)]">Manisha Sharma</p>
+            <p class="text-[11px] text-[var(--text-muted)]">485 Rep · 6 spaces</p>
+          </div>
+          <a routerLink="/member/profile" class="text-[11px] font-semibold text-[var(--primary)] hover:text-[var(--text-secondary)]">
+            Profile
+          </a>
+        </div>
+
+        <div class="mt-3.5">
+          <div class="mb-1 flex justify-between text-[10px] text-[var(--text-muted)]">
+            <span>Progress to Verified Expert</span>
+            <span class="font-mono-code text-[var(--text-secondary)]">485 / 1000</span>
+          </div>
+          <div class="h-1.5 overflow-hidden rounded-full bg-[rgba(217,201,255,0.12)]">
+            <div class="h-full w-[48.5%] rounded-full bg-gradient-to-r from-[var(--primary)] to-[var(--text-secondary)] shadow-[0_0_10px_var(--primary)]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Discovery Tags -->
+      <div class="surface-card p-4">
+        <h3 class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+          Trending Now
+        </h3>
+        <div class="mt-3 space-y-2">
+          @for (item of trendingHashtags; track item.tag) {
+            <button
+              type="button"
+              (click)="selectTrendingTag(item.tag)"
+              class="flex w-full items-center justify-between rounded-[var(--radius-md)] border border-transparent px-2.5 py-2 text-left transition-colors hover:border-[rgba(122,92,255,0.35)] hover:bg-[rgba(34,34,59,0.5)]"
+            >
+              <span class="text-xs font-semibold text-[var(--text-primary)]">#{{ item.tag }}</span>
+              <span class="font-mono-code text-[10px] text-[var(--text-muted)]">{{ item.count }}</span>
+            </button>
+          }
+        </div>
+      </div>
+
+      <!-- Live Room Spotlight -->
+      <div class="group relative overflow-hidden rounded-[var(--radius-lg)] border border-[rgba(239,68,68,0.38)] bg-black">
+        <img
+          src="/images/live-session.jpg"
+          alt="Live room"
+          class="h-32 w-full object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-4">
+          <span class="inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-[var(--danger)]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[var(--danger)] animate-pulse"></span>
+            Live · 38 Watching
+          </span>
+          <p class="mt-1 text-xs font-bold text-[var(--text-primary)]">RAG Pipelines Walkthrough</p>
+          <a
+            routerLink="/member/calls"
+            class="smooth-btn mt-2 inline-flex rounded-full bg-[var(--primary)] px-3.5 py-1 text-[10px] font-semibold text-white hover:bg-[var(--primary-hover)]"
+          >
+            Join Now →
+          </a>
+        </div>
+      </div>
+
+      <!-- Suggested Experts (Follow Toggle) -->
+      <div class="surface-card p-4">
+        <h3 class="text-xs font-bold uppercase tracking-[0.12em] text-[var(--text-secondary)]">
+          Experts to Follow
+        </h3>
+        <div class="mt-3 space-y-3">
+          @for (exp of suggestedExperts(); track exp.id) {
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <app-user-avatar [name]="exp.name" size="sm"></app-user-avatar>
+                <div class="min-w-0">
+                  <p class="truncate text-xs font-semibold text-[var(--text-primary)]">{{ exp.name }}</p>
+                  <p class="truncate text-[10px] text-[var(--text-muted)]">{{ exp.role }} · {{ exp.rep }}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                (click)="toggleFollow(exp.id)"
+                class="smooth-btn shrink-0 rounded-full px-3 py-1 text-[10px] font-semibold"
+                [class]="
+                  exp.following
+                    ? 'border border-[rgba(217,201,255,0.28)] bg-black/60 text-[var(--text-secondary)]'
+                    : 'bg-[var(--primary)] text-white hover:bg-[var(--primary-hover)]'
+                "
+              >
+                {{ exp.following ? 'Following' : 'Follow' }}
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================
+       STORY PULSE LIGHTBOX MODAL
+  ========================= -->
+  @if (activeStory(); as st) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+      (click)="closeStory()"
+    >
+      <div
+        class="story-modal relative w-full max-w-md overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(122,92,255,0.45)] bg-black shadow-[0_28px_80px_rgba(122,92,255,0.3)]"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="relative aspect-[4/3]">
+          <img [src]="st.image" [alt]="st.title" class="h-full w-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/30"></div>
+
+          <button
+            type="button"
+            (click)="closeStory()"
+            aria-label="Close preview"
+            class="absolute right-3.5 top-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white backdrop-blur-md hover:bg-[var(--primary)]"
+          >
+            ×
+          </button>
+
+          <span
+            class="absolute left-4 top-4 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
+            [class]="
+              st.live
+                ? 'bg-[var(--danger)] text-white animate-pulse'
+                : 'border border-[rgba(217,201,255,0.3)] bg-black/65 text-[var(--text-secondary)] backdrop-blur-md'
+            "
+          >
+            {{ st.badge }}
+          </span>
+        </div>
+
+        <div class="p-5">
+          <p class="text-[11px] font-semibold text-[var(--primary)]">{{ st.name }}</p>
+          <h3 class="mt-1 text-lg font-bold text-[var(--text-primary)]">{{ st.title }}</h3>
+          <div class="mt-4 flex gap-2.5">
+            <a
+              [routerLink]="st.ctaRoute"
+              (click)="closeStory()"
+              class="smooth-btn flex-1 rounded-full bg-[var(--primary)] py-2 text-center text-xs font-semibold text-white hover:bg-[var(--primary-hover)]"
+            >
+              {{ st.ctaLabel }} →
+            </a>
+            <button
+              type="button"
+              (click)="closeStory()"
+              class="smooth-btn rounded-full border border-[rgba(217,201,255,0.28)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)]"
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

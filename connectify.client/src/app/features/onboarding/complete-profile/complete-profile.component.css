@@ -1,0 +1,43 @@
+.onboard-card {
+  transition:
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.onboard-card:hover {
+  border-color: rgba(122, 92, 255, 0.45);
+  box-shadow: 0 24px 68px rgba(122, 92, 255, 0.22);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.93); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.success-pop {
+  animation: popIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dotFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.28; }
+  50% { transform: translate3d(14px, -22px, 0) scale(1.25); opacity: 0.9; }
+}
+
+.dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 12px var(--primary);
+  animation: dotFloat 7s ease-in-out infinite;
+}
+
+.dot-1 { left: 8%; top: 24%; width: 5px; height: 5px; animation-duration: 6.4s; }
+.dot-2 { left: 18%; top: 72%; width: 4px; height: 4px; background: var(--text-secondary); animation-duration: 7.8s; animation-delay: 0.6s; }
+.dot-3 { left: 32%; top: 14%; width: 3px; height: 3px; background: var(--success); box-shadow: 0 0 10px var(--success); animation-duration: 6.1s; animation-delay: 1s; }
+.dot-4 { right: 10%; top: 22%; width: 6px; height: 6px; animation-duration: 7.4s; animation-delay: 0.4s; }
+.dot-5 { right: 20%; top: 76%; width: 4px; height: 4px; background: var(--warning); box-shadow: 0 0 10px var(--warning); animation-duration: 8.2s; animation-delay: 0.9s; }
+.dot-6 { right: 6%; top: 50%; width: 5px; height: 5px; animation-duration: 6.8s; animation-delay: 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dot, .success-pop { animation: none !important; }
+}

@@ -1,1 +1,188 @@
-<p>dashboard works!</p>
+<div class="space-y-6">
+  <!-- Space Switcher Banner -->
+  <section
+    class="rounded-[var(--radius-xl)] border border-[rgba(34,197,94,0.32)] bg-gradient-to-r from-[rgba(34,34,59,0.68)] via-[rgba(10,16,18,0.96)] to-[rgba(34,197,94,0.1)] p-5 sm:p-6"
+  >
+    <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+      <div>
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-[rgba(34,197,94,0.35)] bg-[rgba(34,197,94,0.12)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--success)]">
+          Community-Scoped Role
+        </span>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+          {{ selectedSpace() }}
+        </h2>
+        <p class="mt-0.5 text-xs text-[var(--text-secondary)]/80">
+          Manage join requests, moderation queue, announcements, and community settings.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5 rounded-full border border-[rgba(217,201,255,0.18)] bg-black/65 p-1">
+        @for (space of managedSpaces; track space) {
+          <button
+            type="button"
+            (click)="selectedSpace.set(space)"
+            class="rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all"
+            [class]="
+              selectedSpace() === space
+                ? 'bg-[var(--primary)] text-white shadow-[0_0_14px_rgba(122,92,255,0.45)]'
+                : 'text-[var(--text-secondary)]/80 hover:text-[var(--text-primary)]'
+            "
+          >
+            {{ space }}
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Action Feedback Toast -->
+  @if (feedbackToast()) {
+    <div class="rounded-[var(--radius-md)] border border-[rgba(34,197,94,0.4)] bg-[rgba(34,197,94,0.12)] px-4 py-2.5 text-xs font-semibold text-[var(--success)]">
+      ✓ {{ feedbackToast() }}
+    </div>
+  }
+
+  <!-- 4 Smooth Stat Cards -->
+  <section class="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+    <div class="stat-card-smooth px-4 py-4 text-center">
+      <div class="stat-value relative z-10 text-2xl font-extrabold text-[var(--text-primary)]">
+        <app-animated-counter [target]="4200" suffix="+"></app-animated-counter>
+      </div>
+      <p class="relative z-10 mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)]/80">Total Members</p>
+    </div>
+
+    <div class="stat-card-smooth px-4 py-4 text-center">
+      <div class="stat-value relative z-10 text-2xl font-extrabold text-[var(--primary)]">
+        {{ pendingRequestsCount() }}
+      </div>
+      <p class="relative z-10 mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)]/80">Join Requests</p>
+    </div>
+
+    <div class="stat-card-smooth px-4 py-4 text-center">
+      <div class="stat-value relative z-10 text-2xl font-extrabold text-[var(--warning)]">
+        {{ openReportsCount() }}
+      </div>
+      <p class="relative z-10 mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)]/80">Open Reports</p>
+    </div>
+
+    <div class="stat-card-smooth px-4 py-4 text-center">
+      <div class="stat-value relative z-10 text-2xl font-extrabold text-[var(--success)]">
+        <app-animated-counter [target]="12"></app-animated-counter>
+      </div>
+      <p class="relative z-10 mt-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)]/80">Live Sessions</p>
+    </div>
+  </section>
+
+  <!-- Join Requests + Moderation Queue -->
+  <div class="grid gap-5 lg:grid-cols-2">
+    <!-- Pending Join Requests -->
+    <section class="surface-card p-5">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-[var(--text-primary)]">Pending Join Requests</h3>
+        <a routerLink="/community-manager/membership-requests" class="text-[11px] text-[var(--primary)] hover:text-[var(--text-secondary)]">
+          View all
+        </a>
+      </div>
+
+      @if (joinRequests().length > 0) {
+        <div class="space-y-3">
+          @for (req of joinRequests(); track req.id) {
+            <div class="rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.12)] bg-black/60 p-3.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <app-user-avatar [name]="req.name" size="sm"></app-user-avatar>
+                  <div>
+                    <p class="text-xs font-bold text-[var(--text-primary)]">{{ req.name }}</p>
+                    <p class="text-[10px] text-[var(--text-muted)]">{{ req.roleHint }} · {{ req.time }}</p>
+                  </div>
+                </div>
+              </div>
+              <p class="mt-2 text-[11px] text-[var(--text-secondary)]/85">{{ req.note }}</p>
+              <div class="mt-3 flex gap-2">
+                <button
+                  type="button"
+                  (click)="handleJoinRequest(req.id, 'approve')"
+                  class="smooth-btn rounded-full bg-[var(--success)]/90 px-3.5 py-1 text-[11px] font-semibold text-black hover:bg-[var(--success)]"
+                >
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  (click)="handleJoinRequest(req.id, 'reject')"
+                  class="smooth-btn rounded-full border border-[rgba(239,68,68,0.4)] px-3.5 py-1 text-[11px] font-semibold text-[var(--danger)] hover:bg-[rgba(239,68,68,0.12)]"
+                >
+                  Reject
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="py-6 text-center text-xs text-[var(--text-muted)]">All join requests reviewed ✓</p>
+      }
+    </section>
+
+    <!-- Moderation Queue -->
+    <section class="surface-card p-5">
+      <div class="mb-4 flex items-center justify-between">
+        <h3 class="text-sm font-bold text-[var(--text-primary)]">Moderation Queue</h3>
+        <a routerLink="/community-manager/moderation/queue" class="text-[11px] text-[var(--primary)] hover:text-[var(--text-secondary)]">
+          Full queue
+        </a>
+      </div>
+
+      @if (reports().length > 0) {
+        <div class="space-y-3">
+          @for (report of reports(); track report.id) {
+            <div class="rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.12)] bg-black/60 p-3.5">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs font-semibold text-[var(--text-primary)]">{{ report.title }}</p>
+                <span class="shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold" [class]="severityClass(report.severity)">
+                  {{ report.severity }}
+                </span>
+              </div>
+              <p class="mt-1 text-[10px] text-[var(--text-muted)]">
+                {{ report.reason }} · Reported by {{ report.reporter }}
+              </p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  (click)="handleReport(report.id, 'dismiss')"
+                  class="smooth-btn rounded-full border border-[rgba(217,201,255,0.22)] px-3 py-1 text-[11px] font-semibold text-[var(--text-secondary)] hover:border-[var(--primary)]"
+                >
+                  Dismiss
+                </button>
+                <button
+                  type="button"
+                  (click)="handleReport(report.id, 'warn')"
+                  class="smooth-btn rounded-full border border-[rgba(245,158,11,0.4)] px-3 py-1 text-[11px] font-semibold text-[var(--warning)] hover:bg-[rgba(245,158,11,0.12)]"
+                >
+                  Warn
+                </button>
+                <button
+                  type="button"
+                  (click)="handleReport(report.id, 'remove')"
+                  class="smooth-btn rounded-full border border-[rgba(239,68,68,0.4)] px-3 py-1 text-[11px] font-semibold text-[var(--danger)] hover:bg-[rgba(239,68,68,0.12)]"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      } @else {
+        <p class="py-6 text-center text-xs text-[var(--text-muted)]">Moderation queue is clear ✓</p>
+      }
+    </section>
+  </div>
+
+  <!-- Quick Management Links -->
+  <section class="grid grid-cols-2 gap-3.5 md:grid-cols-4">
+    @for (link of quickLinks; track link.route) {
+      <a [routerLink]="link.route" class="stat-card-smooth block px-4 py-4">
+        <p class="relative z-10 text-sm font-bold text-[var(--text-primary)]">{{ link.label }}</p>
+        <p class="relative z-10 mt-0.5 text-[11px] text-[var(--text-muted)]">{{ link.hint }} →</p>
+      </a>
+    }
+  </section>
+</div>

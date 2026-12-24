@@ -1,1 +1,263 @@
-<p>complete-profile works!</p>
+<div class="relative flex min-h-screen flex-col overflow-hidden bg-[var(--app-bg)] text-[var(--text-primary)] ambient-grid">
+  <!-- Ambient Floating Dots -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+    <span class="dot dot-1"></span>
+    <span class="dot dot-2"></span>
+    <span class="dot dot-3"></span>
+    <span class="dot dot-4"></span>
+    <span class="dot dot-5"></span>
+    <span class="dot dot-6"></span>
+  </div>
+
+  <!-- Minimal Onboarding Top Bar -->
+  <header class="relative z-10 mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+    <app-brand-logo [compact]="true"></app-brand-logo>
+
+    <div class="hidden items-center gap-2 rounded-full border border-[rgba(217,201,255,0.16)] bg-black/65 px-3 py-1 text-[11px] backdrop-blur-md sm:flex">
+      <span class="text-[var(--success)] font-semibold">1. Verify ✓</span>
+      <span class="text-[var(--text-muted)]">→</span>
+      <span class="text-[var(--success)] font-semibold">2. Interests ✓</span>
+      <span class="text-[var(--text-muted)]">→</span>
+      <span class="font-semibold text-[var(--primary)]">3. Profile</span>
+    </div>
+
+    <a
+      routerLink="/member/dashboard"
+      class="text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-secondary)]"
+    >
+      Skip to Dashboard →
+    </a>
+  </header>
+
+  <main class="relative z-10 flex flex-1 items-center justify-center px-4 pb-10 pt-2 sm:px-6">
+    <section
+      class="onboard-card relative w-full max-w-[820px] overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.2)] bg-[rgba(9,9,16,0.92)] p-6 shadow-[0_20px_56px_rgba(122,92,255,0.16)] backdrop-blur-2xl sm:p-7"
+    >
+      <div
+        class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/80 to-transparent"
+        aria-hidden="true"
+      ></div>
+
+      @if (!completed()) {
+        <!-- Header + Optional Photo Upload -->
+        <div class="flex flex-col items-start justify-between gap-4 border-b border-[rgba(217,201,255,0.12)] pb-5 sm:flex-row sm:items-center">
+          <div>
+            <span class="font-mono-code text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
+              Step 3 of 3 · Final Touch
+            </span>
+            <h1 class="mt-1 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+              Complete your <span class="text-gradient-animated">profile</span>
+            </h1>
+            <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+              Profile photo and optional fields can be updated anytime in Settings.
+            </p>
+          </div>
+
+          <label class="group flex cursor-pointer items-center gap-3">
+            <app-user-avatar
+              [src]="photoPreview()"
+              [name]="profileForm.controls.displayName.value || 'User'"
+              size="lg"
+            ></app-user-avatar>
+            <div>
+              <span class="block text-xs font-semibold text-[var(--text-secondary)] group-hover:text-[var(--primary)] transition-colors">
+                {{ photoPreview() ? 'Change photo' : 'Upload photo' }}
+              </span>
+              <span class="text-[10px] text-[var(--text-muted)]">Optional</span>
+            </div>
+            <input type="file" accept="image/*" class="sr-only" (change)="onPhotoSelected($event)" />
+          </label>
+        </div>
+
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" class="mt-5 space-y-3.5" novalidate>
+          <!-- Row 1: Display Name + Headline -->
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="pf-name" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+                Display Name *
+              </label>
+              <input
+                id="pf-name"
+                type="text"
+                formControlName="displayName"
+                placeholder="Your display name"
+                class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="pf-headline" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+                Headline
+              </label>
+              <input
+                id="pf-headline"
+                type="text"
+                formControlName="headline"
+                placeholder="e.g. .NET & Angular Developer"
+                class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Bio -->
+          <div>
+            <div class="mb-1 flex items-center justify-between">
+              <label for="pf-bio" class="text-[11px] font-medium text-[var(--text-secondary)]/85">
+                Short Bio
+              </label>
+              <span class="font-mono-code text-[10px] text-[var(--text-muted)]">{{ bioLength() }}/160</span>
+            </div>
+            <textarea
+              id="pf-bio"
+              rows="2"
+              maxlength="160"
+              formControlName="bio"
+              (input)="onBioInput()"
+              placeholder="What are you learning or building right now?"
+              class="smooth-input w-full resize-none rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-[13px] leading-snug text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+            ></textarea>
+          </div>
+
+          <!-- Skills -->
+          <div>
+            <label for="pf-skill" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+              Skills <span class="text-[var(--text-muted)]">(press Enter to add)</span>
+            </label>
+            <div class="flex flex-wrap items-center gap-1.5 rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 p-2">
+              @for (skill of skills(); track skill) {
+                <span class="inline-flex items-center gap-1 rounded-full border border-[rgba(122,92,255,0.4)] bg-[rgba(122,92,255,0.18)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--text-primary)]">
+                  {{ skill }}
+                  <button
+                    type="button"
+                    (click)="removeSkill(skill)"
+                    class="text-[var(--text-secondary)] hover:text-[var(--danger)]"
+                    [attr.aria-label]="'Remove ' + skill"
+                  >
+                    ×
+                  </button>
+                </span>
+              }
+              <input
+                #skillInput
+                id="pf-skill"
+                type="text"
+                placeholder="Add skill..."
+                (keydown.enter)="onSkillEnter($event, skillInput)"
+                class="min-w-[110px] flex-1 bg-transparent px-1.5 py-0.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+              />
+            </div>
+
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              @for (s of suggestedSkills; track s) {
+                @if (!skills().includes(s)) {
+                  <button
+                    type="button"
+                    (click)="addSkill(s)"
+                    class="rounded-full border border-[rgba(217,201,255,0.14)] px-2.5 py-0.5 text-[10px] text-[var(--text-muted)] transition-colors hover:border-[var(--primary)] hover:text-[var(--text-secondary)]"
+                  >
+                    + {{ s }}
+                  </button>
+                }
+              }
+            </div>
+          </div>
+
+          <!-- Location + Website + Visibility -->
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label for="pf-location" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+                Location <span class="text-[var(--text-muted)]">(opt)</span>
+              </label>
+              <input
+                id="pf-location"
+                type="text"
+                formControlName="location"
+                placeholder="City, Country"
+                class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="pf-website" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+                Website / GitHub <span class="text-[var(--text-muted)]">(opt)</span>
+              </label>
+              <input
+                id="pf-website"
+                type="url"
+                formControlName="website"
+                placeholder="https://github.com/you"
+                class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/75 px-3 py-2 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+              />
+            </div>
+
+            <div>
+              <span class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+                Visibility
+              </span>
+              <div class="grid grid-cols-3 gap-1 rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.16)] bg-black/75 p-1">
+                @for (vis of visibilityOptions; track vis) {
+                  <button
+                    type="button"
+                    (click)="setVisibility(vis)"
+                    class="rounded-[var(--radius-sm)] py-1.5 text-[10px] font-semibold transition-all"
+                    [class]="
+                      profileForm.controls.visibility.value === vis
+                        ? 'bg-[var(--primary)] text-white'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    "
+                  >
+                    {{ vis === 'Members Only' ? 'Members' : vis }}
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col-reverse items-center justify-between gap-3 border-t border-[rgba(217,201,255,0.12)] pt-4 sm:flex-row">
+            <a
+              routerLink="/onboarding/select-interests"
+              class="smooth-btn rounded-full border border-[rgba(217,201,255,0.25)] px-5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--primary)] hover:text-[var(--text-primary)]"
+            >
+              ← Back
+            </a>
+
+            <button
+              type="submit"
+              [disabled]="saving()"
+              class="smooth-btn group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(122,92,255,0.45)] hover:bg-[var(--primary-hover)] hover:shadow-[0_0_28px_rgba(122,92,255,0.65)] disabled:opacity-75 sm:w-auto"
+            >
+              @if (saving()) {
+                <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+                <span>Saving profile…</span>
+              } @else {
+                <span>Finish &amp; Go to Dashboard</span>
+                <svg class="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              }
+            </button>
+          </div>
+        </form>
+      } @else {
+        <div class="success-pop flex flex-col items-center py-10 text-center">
+          <span class="flex h-16 w-16 items-center justify-center rounded-full border border-[rgba(34,197,94,0.45)] bg-[rgba(34,197,94,0.14)] text-[var(--success)] shadow-[0_0_32px_rgba(34,197,94,0.28)]">
+            <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h2 class="mt-4 text-2xl font-bold text-[var(--text-primary)]">You're All Set!</h2>
+          <p class="mt-1.5 text-xs text-[var(--text-muted)]">
+            Redirecting to your Member Dashboard…
+          </p>
+          <a
+            routerLink="/member/dashboard"
+            class="smooth-btn mt-5 rounded-full bg-[var(--primary)] px-6 py-2 text-xs font-semibold text-white hover:bg-[var(--primary-hover)]"
+          >
+            Open Dashboard →
+          </a>
+        </div>
+      }
+    </section>
+  </main>
+</div>

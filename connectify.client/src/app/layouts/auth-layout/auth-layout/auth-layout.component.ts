@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { NavbarComponent } from '../../../shared/components/navbar/navbar.component';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { BrandLogoComponent } from '../../../shared/components/brand-logo/brand-logo.component';
 
 @Component({
   selector: 'app-auth-layout',
-  imports: [RouterOutlet, NavbarComponent],
+  imports: [RouterOutlet, RouterLink, BrandLogoComponent],
   templateUrl: './auth-layout.component.html',
   styleUrl: './auth-layout.component.css',
 })

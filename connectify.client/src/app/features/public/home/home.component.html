@@ -103,14 +103,15 @@
   <section class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
     <div class="grid grid-cols-2 gap-3.5 md:grid-cols-4">
       @for (stat of impactStats; track stat.label; let idx = $index) {
-      <div appScrollReveal="up" [revealDelay]="idx * 70"
-        class="rounded-[var(--radius-lg)] border border-[rgba(217,201,255,0.22)] bg-gradient-to-b from-[rgba(34,34,59,0.45)] to-[rgba(10,10,18,0.92)] px-4 py-4 text-center shadow-[0_6px_20px_rgba(122,92,255,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(122,92,255,0.55)] hover:shadow-[0_10px_28px_rgba(122,92,255,0.22)]">
-        <div class="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-          <app-animated-counter [target]="stat.target" [suffix]="stat.suffix"></app-animated-counter>
+      <div appScrollReveal="up" [revealDelay]="idx * 70">
+        <div class="stat-card-smooth px-4 py-4 text-center">
+          <div class="stat-value relative z-10 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+            <app-animated-counter [target]="stat.target" [suffix]="stat.suffix"></app-animated-counter>
+          </div>
+          <p class="relative z-10 mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)]/80">
+            {{ stat.label }}
+          </p>
         </div>
-        <p class="mt-1 text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-secondary)]/80">
-          {{ stat.label }}
-        </p>
       </div>
       }
     </div>

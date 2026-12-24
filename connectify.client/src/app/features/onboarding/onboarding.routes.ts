@@ -2,6 +2,11 @@ import { Routes } from '@angular/router';
 
 export const ONBOARDING_ROUTES: Routes = [
   {
+    path: '',
+    redirectTo: 'select-interests',
+    pathMatch: 'full',
+  },
+  {
     path: 'complete-profile',
     loadComponent: () =>
       import('./complete-profile/complete-profile.component').then(

@@ -2,6 +2,11 @@ import { Routes } from '@angular/router';
 
 export const MEMBER_ROUTES: Routes = [
   {
+    path: '',
+    redirectTo: 'dashboard',
+    pathMatch: 'full',
+  },
+  {
     path: 'dashboard',
     loadComponent: () =>
       import('./dashboard/dashboard.component').then(
@@ -166,7 +171,7 @@ export const MEMBER_ROUTES: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'questions',
+        redirectTo: 'ask-questions',
         pathMatch: 'full',
       },
       {
@@ -202,7 +207,7 @@ export const MEMBER_ROUTES: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'settings',
+        redirectTo: 'account-settings',
         pathMatch: 'full',
       },
       {

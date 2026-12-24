@@ -139,7 +139,7 @@ export class PublicNavbarComponent implements AfterViewInit, OnDestroy {
     { label: 'Contact', route: '/contact' },
   ];
 
-  constructor(private readonly smoothScroll: SmoothScrollService) {}
+  constructor(private readonly smoothScroll: SmoothScrollService) { }
 
   ngAfterViewInit(): void {
     this.unsubscribeScroll = this.smoothScroll.onScroll((progress) => {

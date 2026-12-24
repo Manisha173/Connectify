@@ -1,0 +1,26 @@
+.nav-item {
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 1px solid transparent;
+}
+
+.nav-item:hover {
+  background-color: rgba(34, 34, 59, 0.65);
+  color: var(--text-primary);
+}
+
+.nav-item:hover .nav-icon {
+  color: var(--text-secondary);
+}
+
+.nav-active {
+  background: linear-gradient(90deg, rgba(122, 92, 255, 0.24), rgba(122, 92, 255, 0.08));
+  border-color: rgba(122, 92, 255, 0.42);
+  color: var(--text-primary) !important;
+}
+
+.nav-active .nav-icon {
+  color: var(--primary) !important;
+}

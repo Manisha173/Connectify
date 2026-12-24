@@ -1,1 +1,174 @@
-<p>email-verification works!</p>
+<div class="relative flex w-full items-center justify-center py-4">
+  <!-- Ambient Floating Dots Animation -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+    <span class="dot dot-1"></span>
+    <span class="dot dot-2"></span>
+    <span class="dot dot-3"></span>
+    <span class="dot dot-4"></span>
+    <span class="dot dot-5"></span>
+    <span class="dot dot-6"></span>
+    <span class="dot dot-7"></span>
+    <span class="dot dot-8"></span>
+  </div>
+
+  <!-- Compact Landscape Verification Card -->
+  <section
+    class="verify-card relative z-10 grid w-full max-w-[740px] overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.2)] bg-[rgba(9,9,16,0.92)] shadow-[0_20px_56px_rgba(122,92,255,0.16)] backdrop-blur-2xl md:grid-cols-12"
+  >
+    <div
+      class="pointer-events-none absolute inset-x-10 top-0 z-20 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/80 to-transparent"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Left Compact Progress Panel -->
+    <div class="relative hidden flex-col justify-between overflow-hidden bg-[var(--accent-dark)] p-6 md:col-span-5 md:flex">
+      <img
+        src="/images/hero-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55"
+      />
+      <div
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/70 to-black/35"
+        aria-hidden="true"
+      ></div>
+
+      <span class="relative z-10 w-fit inline-flex items-center gap-1.5 rounded-full border border-[rgba(217,201,255,0.24)] bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-secondary)] backdrop-blur-md">
+        <span class="h-1.5 w-1.5 rounded-full bg-[var(--primary)] animate-pulse"></span>
+        Step 1 of 3
+      </span>
+
+      <div class="relative z-10">
+        <h2 class="text-2xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">
+          Verify your <span class="text-gradient-animated">email.</span>
+        </h2>
+        <ol class="mt-4 space-y-2 border-t border-[rgba(217,201,255,0.16)] pt-3 text-[11px]">
+          <li class="flex items-center gap-2.5">
+            <span
+              class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold"
+              [class]="
+                verified()
+                  ? 'border-[var(--success)] bg-[rgba(34,197,94,0.2)] text-[var(--success)]'
+                  : 'border-[var(--primary)] bg-[var(--primary)] text-white'
+              "
+            >
+              @if (verified()) { ✓ } @else { 1 }
+            </span>
+            <span class="font-semibold text-[var(--text-primary)]">Verify email</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-[var(--text-muted)]">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[rgba(217,201,255,0.3)] bg-black/40 text-[10px] font-bold">2</span>
+            <span>Select interests</span>
+          </li>
+          <li class="flex items-center gap-2.5 text-[var(--text-muted)]">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[rgba(217,201,255,0.3)] bg-black/40 text-[10px] font-bold">3</span>
+            <span>Complete profile</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Right OTP Form Panel -->
+    <div class="flex flex-col justify-center p-6 sm:p-7 md:col-span-7">
+      @if (!verified()) {
+        <div class="mb-5">
+          <div class="mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-[rgba(122,92,255,0.38)] bg-[rgba(122,92,255,0.14)] text-[var(--primary)]">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <h1 class="text-xl font-bold tracking-tight text-[var(--text-primary)]">
+            Enter 6-digit code
+          </h1>
+          <p class="mt-1 text-xs text-[var(--text-muted)]">
+            We sent a verification OTP to
+            <strong class="font-semibold text-[var(--text-secondary)]">{{ email() }}</strong>
+          </p>
+        </div>
+
+        <!-- 6-Digit OTP Boxes -->
+        <div class="grid grid-cols-6 gap-2 sm:gap-2.5" role="group" aria-label="6-digit verification code">
+          @for (digit of digits(); track $index) {
+            <input
+              #otpInput
+              type="text"
+              inputmode="numeric"
+              maxlength="1"
+              [value]="digit"
+              [attr.aria-label]="'Digit ' + ($index + 1)"
+              (input)="onInput($index, $event)"
+              (keydown)="onKeyDown($index, $event)"
+              (paste)="onPaste($event)"
+              class="otp-box smooth-input h-12 w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.2)] bg-black/80 text-center font-mono-code text-lg font-bold text-[var(--text-primary)] outline-none"
+              [class.border-[var(--primary)]]="digit !== ''"
+            />
+          }
+        </div>
+
+        @if (errorMessage()) {
+          <p class="mt-2.5 text-[11px] text-[var(--danger)]">{{ errorMessage() }}</p>
+        }
+
+        @if (resentToast()) {
+          <p class="mt-2.5 text-[11px] text-[var(--success)]">✓ Fresh code sent (preview mode).</p>
+        }
+
+        <p class="mt-3 text-[11px] text-[var(--text-muted)]">
+          Preview tip: enter any 6 digits (e.g. <span class="font-mono-code text-[var(--text-secondary)]">123456</span>).
+        </p>
+
+        <button
+          type="button"
+          (click)="verifyCode()"
+          [disabled]="loading()"
+          class="smooth-btn group mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(122,92,255,0.42)] hover:bg-[var(--primary-hover)] hover:shadow-[0_0_28px_rgba(122,92,255,0.62)] disabled:opacity-75"
+        >
+          @if (loading()) {
+            <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+            <span>Verifying…</span>
+          } @else {
+            <span>Verify &amp; Continue</span>
+            <svg class="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          }
+        </button>
+
+        <div class="mt-4 flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+          @if (resendCooldown() > 0) {
+            <span>Resend code in <strong class="font-mono-code text-[var(--text-secondary)]">{{ resendCooldown() }}s</strong></span>
+          } @else {
+            <button
+              type="button"
+              (click)="resendCode()"
+              class="font-semibold text-[var(--primary)] transition-colors hover:text-[var(--text-secondary)]"
+            >
+              Resend code
+            </button>
+          }
+          <a routerLink="/auth/login" class="hover:text-[var(--text-secondary)]">Back to login</a>
+        </div>
+      } @else {
+        <div class="success-pop flex flex-col items-center py-6 text-center">
+          <span class="flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(34,197,94,0.45)] bg-[rgba(34,197,94,0.14)] text-[var(--success)] shadow-[0_0_28px_rgba(34,197,94,0.28)]">
+            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <h2 class="mt-4 text-xl font-bold text-[var(--text-primary)]">Email Verified!</h2>
+          <p class="mt-1 max-w-xs text-xs text-[var(--text-muted)]">
+            Great! Now pick your interests to personalize your Connectify feed and communities.
+          </p>
+          <a
+            routerLink="/onboarding/select-interests"
+            class="smooth-btn mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_0_22px_rgba(122,92,255,0.48)] hover:bg-[var(--primary-hover)]"
+          >
+            Continue to Select Interests →
+          </a>
+        </div>
+      }
+    </div>
+  </section>
+</div>

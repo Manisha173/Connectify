@@ -1,154 +1,340 @@
-<section class="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-[var(--app-bg)] px-4 py-12 sm:px-6">
-  <!-- Ambient Glow -->
+<section class="relative flex min-h-[calc(100vh-4rem)] items-center overflow-hidden bg-[var(--app-bg)] px-4 py-8 sm:px-6 ambient-grid">
+  <!-- Ambient Glow Orbs -->
   <div
-    class="orb-float pointer-events-none absolute left-[10%] top-[15%] h-72 w-72 rounded-full bg-[rgba(122,92,255,0.16)] blur-[120px]"
+    class="orb-float pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[rgba(122,92,255,0.18)] blur-[120px]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="orb-float-slow pointer-events-none absolute -right-20 bottom-6 h-64 w-64 rounded-full bg-[rgba(91,60,230,0.15)] blur-[110px]"
     aria-hidden="true"
   ></div>
 
-  <div class="relative z-10 mx-auto grid w-full max-w-6xl items-stretch gap-6 lg:grid-cols-12">
-    <!-- Left Full-Bleed Animated Editorial Visual -->
-    <div
-      appScrollReveal="left"
-      class="group relative min-h-[340px] overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.2)] bg-[var(--accent-dark)] lg:col-span-6"
-    >
-      <img
-        src="/images/contact-lounge.jpg"
-        alt="Connect with Connectify"
-        class="hero-ken-burns h-full w-full object-cover object-center"
-      />
-      <div
-        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10"
-        aria-hidden="true"
-      ></div>
-
-      <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
-        <span
-          class="inline-flex items-center gap-2 rounded-full border border-[rgba(217,201,255,0.26)] bg-black/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] backdrop-blur-md"
+  <div class="relative z-10 mx-auto w-full max-w-5xl">
+    <!-- Compact Symmetrical 2-Column Split -->
+    <div class="grid items-stretch gap-5 lg:grid-cols-12">
+      <!-- Left: Crisp Editorial Visual Card -->
+      <div appScrollReveal="left" class="flex lg:col-span-5">
+        <div
+          class="visual-card relative flex min-h-[290px] w-full flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.2)] bg-[var(--accent-dark)] p-6"
         >
-          <span class="h-1.5 w-1.5 rounded-full bg-[var(--success)] animate-pulse"></span>
-          Connectify Support
-        </span>
+          <img
+            src="/images/contact-lounge.jpg"
+            alt="Connectify modern lounge"
+            class="hero-ken-burns pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/25"
+            aria-hidden="true"
+          ></div>
 
-        <h1 class="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-[var(--text-primary)] sm:text-5xl">
-          Say <span class="text-gradient-animated">Hello.</span>
-        </h1>
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <span
+              class="inline-flex items-center gap-1.5 rounded-full border border-[rgba(217,201,255,0.24)] bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-primary)] backdrop-blur-md"
+            >
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--success)] animate-pulse"></span>
+              Online
+            </span>
+            <span class="rounded-full bg-black/55 px-2.5 py-1 font-mono-code text-[10px] text-[var(--text-secondary)] backdrop-blur-md">
+              &lt; 24h reply
+            </span>
+          </div>
 
-        <div class="mt-6 flex flex-wrap gap-2.5">
-          <span
-            class="rounded-full border border-[rgba(217,201,255,0.24)] bg-black/65 px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] backdrop-blur-md"
-          >
-            hello&#64;connectify.app
-          </span>
-          <span
-            class="rounded-full border border-[rgba(217,201,255,0.24)] bg-black/65 px-4 py-1.5 text-xs font-medium text-[var(--text-secondary)] backdrop-blur-md"
-          >
-            safety&#64;connectify.app
-          </span>
+          <div class="relative z-10">
+            <h1 class="text-3xl font-extrabold leading-[1.06] tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              Say <span class="text-gradient-animated">Hello.</span>
+            </h1>
+            <p class="mt-2 max-w-[260px] text-xs leading-relaxed text-[var(--text-secondary)]/85 sm:text-[13px]">
+              Questions, new communities, or feedback — reach the Connectify team directly.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Executive Compact Glass Form -->
+      <div appScrollReveal="right" class="flex lg:col-span-7">
+        <div
+          class="form-card relative flex w-full flex-col justify-center overflow-hidden rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.2)] bg-gradient-to-b from-[rgba(34,34,59,0.44)] via-[rgba(12,12,22,0.95)] to-black p-5 sm:p-7"
+        >
+          <div
+            class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[var(--primary)]/80 to-transparent"
+            aria-hidden="true"
+          ></div>
+
+          @if (!submitted()) {
+            <!-- Compact Header -->
+            <div class="mb-4 flex items-end justify-between gap-3">
+              <div>
+                <h2 class="text-xl font-bold tracking-tight text-[var(--text-primary)]">
+                  Get in Touch
+                </h2>
+                <p class="mt-0.5 text-xs text-[var(--text-muted)]">
+                  Choose a topic and send a brief note.
+                </p>
+              </div>
+              <span class="hidden items-center gap-1.5 text-[10px] font-medium uppercase tracking-wider text-[var(--text-secondary)]/75 sm:inline-flex">
+                <span class="h-1.5 w-1.5 rounded-full bg-[var(--primary)]"></span>
+                Direct
+              </span>
+            </div>
+
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-3.5" novalidate>
+              <!-- Segmented Pill Topic Bar -->
+              <div
+                class="grid grid-cols-2 gap-1 rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.14)] bg-black/65 p-1 sm:grid-cols-4"
+                role="radiogroup"
+                aria-label="Contact topic"
+              >
+                @for (topic of topics; track topic.id) {
+                  <button
+                    type="button"
+                    role="radio"
+                    [attr.aria-checked]="selectedTopic() === topic.id"
+                    (click)="selectTopic(topic.id)"
+                    class="topic-pill flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[11px] font-semibold"
+                    [class]="
+                      selectedTopic() === topic.id
+                        ? 'bg-[var(--primary)] text-white shadow-[0_2px_12px_rgba(122,92,255,0.45)]'
+                        : 'text-[var(--text-secondary)]/75 hover:bg-[rgba(34,34,59,0.55)] hover:text-[var(--text-primary)]'
+                    "
+                  >
+                    @switch (topic.icon) {
+                      @case ('spark') {
+                        <svg class="h-3 w-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M8 2l1.4 3.6L13 7l-3.6 1.4L8 12l-1.4-3.6L3 7l3.6-1.4L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        </svg>
+                      }
+                      @case ('users') {
+                        <svg class="h-3 w-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <circle cx="6" cy="5.5" r="2" stroke="currentColor" stroke-width="1.5" />
+                          <path d="M2.5 13v-1a2.5 2.5 0 012.5-2.5h2A2.5 2.5 0 019.5 12v1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                      }
+                      @case ('star') {
+                        <svg class="h-3 w-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M8 2l1.8 3.6 4 .6-2.9 2.8.7 4L8 11.1 4.4 13l.7-4-2.9-2.8 4-.6L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        </svg>
+                      }
+                      @case ('shield') {
+                        <svg class="h-3 w-3 shrink-0" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M8 2l4.5 1.8v3.6c0 3-1.9 5.1-4.5 6.3-2.6-1.2-4.5-3.3-4.5-6.3V3.8L8 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        </svg>
+                      }
+                    }
+                    <span>{{ topic.label }}</span>
+                  </button>
+                }
+              </div>
+
+              <!-- Compact 2-Column Name & Email -->
+              <div class="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="contact-name" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+                    Full Name
+                  </label>
+                  <div class="group relative">
+                    <svg
+                      class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)] transition-colors duration-300 group-focus-within:text-[var(--primary)]"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M5 20v-1.2A4.8 4.8 0 019.8 14h4.4A4.8 4.8 0 0119 18.8V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      formControlName="name"
+                      placeholder="Your name"
+                      class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/70 py-2.5 pl-9 pr-8 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                      [class.border-[var(--danger)]]="hasError('name')"
+                      [class.border-[rgba(34,197,94,0.55)]]="isValid('name')"
+                    />
+                    @if (isValid('name')) {
+                      <svg class="valid-pop absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--success)]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    }
+                  </div>
+                  @if (hasError('name')) {
+                    <p class="hint-in mt-1 text-[10px] text-[var(--danger)]">Min 2 characters</p>
+                  }
+                </div>
+
+                <div>
+                  <label for="contact-email" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+                    Email Address
+                  </label>
+                  <div class="group relative">
+                    <svg
+                      class="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)] transition-colors duration-300 group-focus-within:text-[var(--primary)]"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      formControlName="email"
+                      placeholder="you&#64;example.com"
+                      class="smooth-input w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/70 py-2.5 pl-9 pr-8 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                      [class.border-[var(--danger)]]="hasError('email')"
+                      [class.border-[rgba(34,197,94,0.55)]]="isValid('email')"
+                    />
+                    @if (isValid('email')) {
+                      <svg class="valid-pop absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--success)]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    }
+                  </div>
+                  @if (hasError('email')) {
+                    <p class="hint-in mt-1 text-[10px] text-[var(--danger)]">Valid email required</p>
+                  }
+                </div>
+              </div>
+
+              <!-- Compact Message with Inline Counter -->
+              <div>
+                <label for="contact-message" class="mb-1 block text-[11px] font-medium text-[var(--text-secondary)]/85">
+                  Message
+                </label>
+                <div class="relative">
+                  <textarea
+                    id="contact-message"
+                    rows="3"
+                    [maxlength]="maxMessageLength"
+                    formControlName="message"
+                    (input)="onMessageInput()"
+                    placeholder="How can we help?"
+                    class="smooth-input w-full resize-none rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.18)] bg-black/70 px-3.5 py-2.5 pb-6 text-[13px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none"
+                    [class.border-[var(--danger)]]="hasError('message')"
+                    [class.border-[rgba(34,197,94,0.55)]]="isValid('message')"
+                  ></textarea>
+                  <span
+                    class="pointer-events-none absolute bottom-2 right-3 font-mono-code text-[10px] transition-colors"
+                    [class]="
+                      messageLength() >= maxMessageLength
+                        ? 'text-[var(--warning)]'
+                        : 'text-[var(--text-muted)]'
+                    "
+                  >
+                    {{ messageLength() }}/{{ maxMessageLength }}
+                  </span>
+                </div>
+                @if (hasError('message')) {
+                  <p class="hint-in mt-1 text-[10px] text-[var(--danger)]">Min 8 characters</p>
+                }
+              </div>
+
+              <!-- Clean Action Row -->
+              <div class="flex flex-col-reverse items-center justify-between gap-3 pt-1 sm:flex-row">
+                <span class="text-[11px] text-[var(--text-muted)]">
+                  UI preview · no backend connected
+                </span>
+
+                <button
+                  type="submit"
+                  [disabled]="sending()"
+                  class="smooth-btn group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-6 py-2.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(122,92,255,0.42)] hover:bg-[var(--primary-hover)] hover:shadow-[0_0_30px_rgba(122,92,255,0.6)] disabled:opacity-80 sm:w-auto"
+                >
+                  @if (sending()) {
+                    <span class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white"></span>
+                    <span>Sending…</span>
+                  } @else {
+                    <span>Send Message</span>
+                    <svg class="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  }
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="success-pop flex flex-col items-center py-8 text-center">
+              <span
+                class="flex h-14 w-14 items-center justify-center rounded-full border border-[rgba(34,197,94,0.45)] bg-[rgba(34,197,94,0.14)] text-[var(--success)] shadow-[0_0_32px_rgba(34,197,94,0.28)]"
+              >
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h2 class="mt-4 text-xl font-bold text-[var(--text-primary)]">
+                Message Ready, {{ submittedName() }}!
+              </h2>
+              <span class="mt-2 rounded-full border border-[rgba(122,92,255,0.4)] bg-[rgba(122,92,255,0.14)] px-3 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
+                {{ submittedTopic() }}
+              </span>
+              <p class="mt-2 text-xs text-[var(--text-muted)]">
+                Handled locally in preview mode.
+              </p>
+              <button
+                type="button"
+                (click)="resetForm()"
+                class="smooth-btn mt-5 rounded-full border border-[rgba(217,201,255,0.3)] px-5 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--primary)] hover:bg-[var(--primary)]"
+              >
+                Send Another
+              </button>
+            </div>
+          }
         </div>
       </div>
     </div>
 
-    <!-- Right Minimal Glass Form -->
-    <div appScrollReveal="right" class="flex lg:col-span-6">
-      <div
-        class="flex w-full flex-col justify-center rounded-[var(--radius-xl)] border border-[rgba(217,201,255,0.2)] bg-gradient-to-b from-[rgba(34,34,59,0.4)] to-black/95 p-6 shadow-[0_20px_56px_rgba(122,92,255,0.16)] sm:p-9"
-      >
-        @if (!submitted()) {
-          <div class="mb-6 flex items-center justify-between gap-2">
-            <h2 class="text-2xl font-bold text-[var(--text-primary)]">Drop a Message</h2>
-            <span class="rounded-full border border-[rgba(217,201,255,0.2)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              UI Only
-            </span>
-          </div>
-
-          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-4" novalidate>
-            <div class="grid gap-4 sm:grid-cols-2">
-              <div>
-                <input
-                  type="text"
-                  formControlName="name"
-                  placeholder="Your name"
-                  aria-label="Your name"
-                  class="w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.2)] bg-black/75 px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors focus:border-[var(--primary)]"
-                />
-                @if (hasError('name')) {
-                  <p class="mt-1 text-[11px] text-[var(--danger)]">Required</p>
+    <!-- Ultra-Compact Click-to-Copy Email Strip -->
+    <div class="mt-4 grid gap-3.5 sm:grid-cols-3">
+      @for (ch of channels; track ch.address; let idx = $index) {
+        <div appScrollReveal="up" [revealDelay]="idx * 65">
+          <button
+            type="button"
+            (click)="copyEmail(ch.address)"
+            class="stat-card-smooth group flex w-full items-center justify-between gap-2.5 px-4 py-3 text-left"
+          >
+            <div class="relative z-10 flex min-w-0 items-center gap-3">
+              <span
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[rgba(217,201,255,0.2)] bg-[rgba(122,92,255,0.16)] text-[var(--primary)] transition-transform duration-300 ease-out group-hover:scale-105"
+              >
+                @switch (ch.icon) {
+                  @case ('mail') {
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  }
+                  @case ('users') {
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="9.5" cy="8.5" r="3" stroke="currentColor" stroke-width="1.8" />
+                      <path d="M4 19v-1.2a3.8 3.8 0 013.8-3.8h3.4a3.8 3.8 0 013.8 3.8V19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    </svg>
+                  }
+                  @case ('shield') {
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 3l7 3v5.5c0 4.6-3 7.9-7 9.5-4-1.6-7-4.9-7-9.5V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    </svg>
+                  }
                 }
-              </div>
-
-              <div>
-                <input
-                  type="email"
-                  formControlName="email"
-                  placeholder="Email address"
-                  aria-label="Email address"
-                  class="w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.2)] bg-black/75 px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors focus:border-[var(--primary)]"
-                />
-                @if (hasError('email')) {
-                  <p class="mt-1 text-[11px] text-[var(--danger)]">Valid email required</p>
-                }
+              </span>
+              <div class="min-w-0">
+                <p class="truncate text-xs font-bold text-[var(--text-primary)]">{{ ch.label }}</p>
+                <p class="truncate text-[11px] text-[var(--text-secondary)]/80">{{ ch.address }}</p>
               </div>
             </div>
 
-            <select
-              formControlName="topic"
-              aria-label="Topic"
-              class="w-full rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.2)] bg-black/90 px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--primary)]"
-            >
-              <option value="General">General Inquiry</option>
-              <option value="Communities">Create a Community</option>
-              <option value="Expert">Verified Expert</option>
-              <option value="Safety">Trust &amp; Safety</option>
-            </select>
-
-            <div>
-              <textarea
-                rows="4"
-                formControlName="message"
-                placeholder="Write a quick message..."
-                aria-label="Message"
-                class="w-full resize-none rounded-[var(--radius-md)] border border-[rgba(217,201,255,0.2)] bg-black/75 px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none transition-colors focus:border-[var(--primary)]"
-              ></textarea>
-              @if (hasError('message')) {
-                <p class="mt-1 text-[11px] text-[var(--danger)]">Min 8 characters</p>
-              }
-            </div>
-
-            <button
-              type="submit"
-              class="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--primary)] px-7 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(122,92,255,0.45)] transition-all hover:bg-[var(--primary-hover)] hover:shadow-[0_0_32px_rgba(122,92,255,0.62)]"
-            >
-              Send Message
-              <svg class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-          </form>
-        } @else {
-          <div class="success-pop flex flex-col items-center py-8 text-center">
             <span
-              class="flex h-16 w-16 items-center justify-center rounded-full border border-[rgba(34,197,94,0.45)] bg-[rgba(34,197,94,0.14)] text-[var(--success)] shadow-[0_0_30px_rgba(34,197,94,0.25)]"
+              class="relative z-10 shrink-0 rounded-full border px-2 py-0.5 font-mono-code text-[9px] uppercase tracking-wider transition-all duration-300"
+              [class]="
+                copiedEmail() === ch.address
+                  ? 'border-[rgba(34,197,94,0.5)] bg-[rgba(34,197,94,0.16)] text-[var(--success)]'
+                  : 'border-[rgba(217,201,255,0.18)] bg-black/50 text-[var(--text-muted)] group-hover:border-[var(--primary)] group-hover:text-[var(--text-primary)]'
+              "
             >
-              <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+              {{ copiedEmail() === ch.address ? 'Copied' : 'Copy' }}
             </span>
-            <h2 class="mt-5 text-2xl font-bold text-[var(--text-primary)]">
-              Sent (Preview), {{ submittedName() }}!
-            </h2>
-            <p class="mt-1.5 text-xs text-[var(--text-muted)]">
-              Frontend preview only — no backend connected.
-            </p>
-            <button
-              type="button"
-              (click)="resetForm()"
-              class="mt-6 rounded-full border border-[rgba(217,201,255,0.3)] px-6 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--primary)] hover:bg-[var(--primary)] transition-all"
-            >
-              Send Again
-            </button>
-          </div>
-        }
-      </div>
+          </button>
+        </div>
+      }
     </div>
   </div>
 </section>
